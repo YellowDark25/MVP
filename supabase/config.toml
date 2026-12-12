@@ -1,0 +1,5 @@
+# Projeto Observatório — https://umihazszvcdfzyibpkyt.supabase.co
+project_id = "umihazszvcdfzyibpkyt"
+
+[functions.prever]
+verify_jwt = false

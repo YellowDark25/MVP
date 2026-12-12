@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# saídas locais do backend
+backend/saida/
+
+# AWS SAM
+infra/.aws-sam/
+samconfig.toml
+
+# segredos
+.env
+*.pem
+
+# app (Expo)
+app/node_modules/
+app/.expo/

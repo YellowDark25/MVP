@@ -1,0 +1,7176 @@
+{
+ "gerado_em": "2026-12-11",
+ "fonte": "INMET, estações automáticas (diário)",
+ "periodo_calibracao": "2020-01-01 a 2026-12-11",
+ "indicador": "chuva de 5 dias: 3 observados + 48 h",
+ "percentis": {
+  "atencao": 95,
+  "alerta": 99
+ },
+ "pisos_mm": {
+  "atencao": 30.0,
+  "alerta": 50.0
+ },
+ "backtest": {
+  "mesmo_dia": {
+   "eventos": 3131,
+   "detectados_atencao_pct": 61.9,
+   "detectados_alerta_pct": 36.0
+  },
+  "vespera": {
+   "eventos": 3148,
+   "detectados_atencao_pct": 46.9,
+   "detectados_alerta_pct": 22.7
+  },
+  "dias_de_alerta_com_desastre_pct": 35.1,
+  "alertas_por_estacao_por_ano": 3.0
+ },
+ "municipios": {
+  "4100103": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 53.5
+  },
+  "4100202": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 68.8
+  },
+  "4100301": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 35.9
+  },
+  "4100400": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 17.0
+  },
+  "4100459": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 29.2
+  },
+  "4100608": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 50.2
+  },
+  "4128625": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 93.1
+  },
+  "4100707": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 37.1
+  },
+  "4100509": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 70.4
+  },
+  "4100806": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 91.8
+  },
+  "4100905": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 27.5
+  },
+  "4101002": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 34.5
+  },
+  "4101051": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 35.5
+  },
+  "4101101": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 84.7
+  },
+  "4101200": {
+   "atencao_mm": 100.0,
+   "alerta_mm": 156.4,
+   "estacao": "A873",
+   "dist_km": 24.4
+  },
+  "4101309": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 27.5
+  },
+  "4101408": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 53.2
+  },
+  "4101507": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 51.7
+  },
+  "4101606": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 31.7
+  },
+  "4101655": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 16.9
+  },
+  "4101705": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 54.5
+  },
+  "4101804": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 27.5
+  },
+  "4101853": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 42.8
+  },
+  "4101903": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 81.7
+  },
+  "4102000": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 45.7
+  },
+  "4102109": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 29.4
+  },
+  "4102208": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 33.6
+  },
+  "4102307": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 46.6
+  },
+  "4102406": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 70.4
+  },
+  "4102505": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 39.6
+  },
+  "4102703": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 74.3
+  },
+  "4102604": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 11.3
+  },
+  "4102752": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 21.4
+  },
+  "4102802": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 83.7
+  },
+  "4102901": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 30.9
+  },
+  "4103008": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 31.4
+  },
+  "4103024": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 14.4
+  },
+  "4103040": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 61.2
+  },
+  "4103057": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 44.4
+  },
+  "4103107": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 32.1
+  },
+  "4103156": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 15.8
+  },
+  "4103206": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 35.7
+  },
+  "4103222": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 50.1
+  },
+  "4103305": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 66.1
+  },
+  "4103354": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 38.7
+  },
+  "4103370": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 50.1
+  },
+  "4103404": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 46.6
+  },
+  "4103453": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 58.8
+  },
+  "4103479": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 58.5
+  },
+  "4103503": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 67.8
+  },
+  "4103602": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 87.2
+  },
+  "4103800": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 44.8
+  },
+  "4103701": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 70.9
+  },
+  "4104006": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 34.3
+  },
+  "4103909": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 5.3
+  },
+  "4103958": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 67.8
+  },
+  "4104055": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 45.8
+  },
+  "4104204": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 42.7
+  },
+  "4104253": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 29.2
+  },
+  "4104303": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 56.7
+  },
+  "4104105": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 31.3
+  },
+  "4104428": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 42.0
+  },
+  "4104451": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 28.8
+  },
+  "4104501": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 12.5
+  },
+  "4104600": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 32.1
+  },
+  "4104659": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 68.5
+  },
+  "4104709": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 58.9
+  },
+  "4104808": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 77.3
+  },
+  "4104907": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 68.9
+  },
+  "4105003": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 51.2
+  },
+  "4105102": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 61.1
+  },
+  "4105201": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 51.1
+  },
+  "4105409": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 49.1
+  },
+  "4105508": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 51.4
+  },
+  "4105607": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 4.0
+  },
+  "4105706": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 8.1
+  },
+  "4105805": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 3.7
+  },
+  "4105904": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 26.1
+  },
+  "4106001": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 37.8
+  },
+  "4106100": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 20.2
+  },
+  "4106209": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 42.4
+  },
+  "4106308": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 47.9
+  },
+  "4106407": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 75.6
+  },
+  "4106456": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 49.6
+  },
+  "4106506": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 52.0
+  },
+  "4106555": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 39.7
+  },
+  "4106803": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 42.2
+  },
+  "4106571": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 11.8
+  },
+  "4106605": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 46.8
+  },
+  "4106704": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 36.8
+  },
+  "4106852": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 67.1
+  },
+  "4106902": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 6.5
+  },
+  "4107009": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 39.3
+  },
+  "4104402": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 56.9
+  },
+  "4105300": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 53.4
+  },
+  "4107157": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 47.5
+  },
+  "4107108": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 0.5
+  },
+  "4107124": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 47.4
+  },
+  "4107207": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 6.1
+  },
+  "4107256": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 36.5
+  },
+  "4107306": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 33.6
+  },
+  "4128633": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 80.9
+  },
+  "4107504": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 52.1
+  },
+  "4107538": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 28.8
+  },
+  "4107405": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 24.0
+  },
+  "4107520": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 92.2
+  },
+  "4107546": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 38.9
+  },
+  "4107553": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 43.0
+  },
+  "4107603": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 82.9
+  },
+  "4107652": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 26.4
+  },
+  "4107736": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 38.3
+  },
+  "4107751": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 28.0
+  },
+  "4107850": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 34.3
+  },
+  "4107801": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 43.1
+  },
+  "4107900": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 27.4
+  },
+  "4108007": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 78.8
+  },
+  "4108106": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 33.3
+  },
+  "4108205": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 31.3
+  },
+  "4108304": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 79.3
+  },
+  "4108452": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 47.9
+  },
+  "4108320": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 51.2
+  },
+  "4108403": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 39.0
+  },
+  "4107702": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 56.5
+  },
+  "4108502": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 8.9
+  },
+  "4108551": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 30.9
+  },
+  "4108601": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 1.3
+  },
+  "4108650": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 48.9
+  },
+  "4108700": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 57.9
+  },
+  "4108908": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 35.1
+  },
+  "4108957": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 17.7
+  },
+  "4109005": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 35.9
+  },
+  "4109104": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 11.4
+  },
+  "4109203": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 56.3
+  },
+  "4109302": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 54.3
+  },
+  "4109401": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 46.7
+  },
+  "4109500": {
+   "atencao_mm": 100.0,
+   "alerta_mm": 156.4,
+   "estacao": "A873",
+   "dist_km": 53.9
+  },
+  "4109609": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 31.8
+  },
+  "4108809": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 43.8
+  },
+  "4109658": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 28.1
+  },
+  "4109708": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 10.9
+  },
+  "4109757": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 61.2
+  },
+  "4109807": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 93.4
+  },
+  "4109906": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 66.8
+  },
+  "4110003": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 21.6
+  },
+  "4110052": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 31.7
+  },
+  "4110078": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 56.4
+  },
+  "4110102": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 30.9
+  },
+  "4110300": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 11.5
+  },
+  "4110409": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 30.0
+  },
+  "4110201": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 14.1
+  },
+  "4110508": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 26.9
+  },
+  "4110607": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 62.2
+  },
+  "4110656": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 41.9
+  },
+  "4110706": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 26.9
+  },
+  "4110805": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 18.5
+  },
+  "4110904": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 17.2
+  },
+  "4110953": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 77.4
+  },
+  "4111001": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 91.3
+  },
+  "4111100": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 34.1
+  },
+  "4111209": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 42.1
+  },
+  "4111258": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 39.9
+  },
+  "4111308": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 10.0
+  },
+  "4111506": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 36.9
+  },
+  "4111605": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 32.8
+  },
+  "4111555": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 50.2
+  },
+  "4111407": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 2.9
+  },
+  "4111704": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 11.9
+  },
+  "4111803": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 73.4
+  },
+  "4111902": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 53.9
+  },
+  "4112009": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 51.6
+  },
+  "4112108": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 35.2
+  },
+  "4112207": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 24.8
+  },
+  "4112306": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 5.1
+  },
+  "4112405": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 40.9
+  },
+  "4112504": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 31.3
+  },
+  "4112603": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 11.2
+  },
+  "4112702": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 95.5
+  },
+  "4112751": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 44.7
+  },
+  "4112801": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 44.7
+  },
+  "4112900": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 33.6
+  },
+  "4112959": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 19.7
+  },
+  "4113007": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 58.2
+  },
+  "4113106": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 56.1
+  },
+  "4113205": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 50.4
+  },
+  "4113254": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 48.2
+  },
+  "4113304": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 3.3
+  },
+  "4113403": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 99.1
+  },
+  "4113429": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 50.1
+  },
+  "4113452": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 54.9
+  },
+  "4113502": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 39.1
+  },
+  "4113601": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 39.5
+  },
+  "4113700": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 84.8
+  },
+  "4113734": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 39.3
+  },
+  "4113759": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 43.8
+  },
+  "4113809": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 48.7
+  },
+  "4113908": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 41.5
+  },
+  "4114005": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 31.6
+  },
+  "4114203": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 24.7
+  },
+  "4114104": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 18.8
+  },
+  "4114302": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 44.7
+  },
+  "4114351": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 35.9
+  },
+  "4114401": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 45.0
+  },
+  "4114500": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 32.5
+  },
+  "4114609": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 12.6
+  },
+  "4114708": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 38.6
+  },
+  "4114807": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 15.1
+  },
+  "4115002": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 20.5
+  },
+  "4115101": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 22.0
+  },
+  "4114906": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 78.0
+  },
+  "4115200": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 3.7
+  },
+  "4115358": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 24.8
+  },
+  "4115309": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 24.9
+  },
+  "4115408": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 54.0
+  },
+  "4115457": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 33.6
+  },
+  "4115507": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 47.7
+  },
+  "4115606": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 43.9
+  },
+  "4115705": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 36.9
+  },
+  "4115739": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 39.5
+  },
+  "4115754": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 94.8
+  },
+  "4115804": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 62.0
+  },
+  "4115853": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 20.2
+  },
+  "4115903": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 25.9
+  },
+  "4116000": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 66.2
+  },
+  "4116059": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 66.4
+  },
+  "4116109": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 18.3
+  },
+  "4116208": {
+   "atencao_mm": 100.0,
+   "alerta_mm": 156.4,
+   "estacao": "A873",
+   "dist_km": 5.0
+  },
+  "4116307": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 36.4
+  },
+  "4116406": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 44.7
+  },
+  "4116505": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 39.0
+  },
+  "4116604": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 72.0
+  },
+  "4116703": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 41.9
+  },
+  "4116802": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 26.2
+  },
+  "4116901": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 40.4
+  },
+  "4116950": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 27.5
+  },
+  "4117008": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 53.9
+  },
+  "4117057": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 23.9
+  },
+  "4117107": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 17.9
+  },
+  "4117206": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 16.2
+  },
+  "4117255": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 30.8
+  },
+  "4117214": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 60.5
+  },
+  "4117222": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 11.7
+  },
+  "4117271": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 2.9
+  },
+  "4117297": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 58.1
+  },
+  "4117305": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 76.5
+  },
+  "4117404": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 30.9
+  },
+  "4117453": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 31.0
+  },
+  "4117503": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 20.2
+  },
+  "4117602": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 46.0
+  },
+  "4117701": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 53.7
+  },
+  "4117800": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 56.7
+  },
+  "4117909": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 34.9
+  },
+  "4118105": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 20.9
+  },
+  "4118204": {
+   "atencao_mm": 100.0,
+   "alerta_mm": 156.4,
+   "estacao": "A873",
+   "dist_km": 29.2
+  },
+  "4118303": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 3.6
+  },
+  "4118402": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 48.5
+  },
+  "4118006": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 32.1
+  },
+  "4118451": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 25.8
+  },
+  "4118501": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 41.7
+  },
+  "4118600": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 54.9
+  },
+  "4118709": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 45.8
+  },
+  "4118808": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 67.3
+  },
+  "4118857": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 43.4
+  },
+  "4119152": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 8.2
+  },
+  "4119251": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 34.0
+  },
+  "4119202": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 18.9
+  },
+  "4119301": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 60.7
+  },
+  "4119509": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 18.4
+  },
+  "4119400": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 35.8
+  },
+  "4119608": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 33.6
+  },
+  "4119657": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 42.9
+  },
+  "4119103": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 21.2
+  },
+  "4119707": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 29.4
+  },
+  "4119806": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 4.3
+  },
+  "4119905": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 79.4
+  },
+  "4119954": {
+   "atencao_mm": 100.0,
+   "alerta_mm": 156.4,
+   "estacao": "A873",
+   "dist_km": 36.4
+  },
+  "4120002": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 74.8
+  },
+  "4120101": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 58.3
+  },
+  "4120150": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 23.9
+  },
+  "4120200": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 48.3
+  },
+  "4120309": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 22.8
+  },
+  "4120333": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 68.6
+  },
+  "4120358": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 27.4
+  },
+  "4120408": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 27.1
+  },
+  "4120507": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 106.9
+  },
+  "4120606": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 27.9
+  },
+  "4118907": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 77.3
+  },
+  "4119004": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 14.3
+  },
+  "4120655": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 17.1
+  },
+  "4120705": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 34.3
+  },
+  "4120804": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 16.9
+  },
+  "4120853": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 6.2
+  },
+  "4120903": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 30.4
+  },
+  "4121000": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 69.8
+  },
+  "4121109": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 51.4
+  },
+  "4121208": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 38.7
+  },
+  "4121257": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 62.6
+  },
+  "4121307": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 107.8
+  },
+  "4121356": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 14.8
+  },
+  "4121406": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 21.0
+  },
+  "4121505": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 31.9
+  },
+  "4121604": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 60.1
+  },
+  "4121703": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 47.4
+  },
+  "4121752": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 70.5
+  },
+  "4121802": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 71.2
+  },
+  "4121901": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 40.9
+  },
+  "4122008": {
+   "atencao_mm": 92.6,
+   "alerta_mm": 154.2,
+   "estacao": "A823",
+   "dist_km": 33.2
+  },
+  "4122107": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 66.8
+  },
+  "4122156": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 28.6
+  },
+  "4122172": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 63.2
+  },
+  "4122206": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 33.3
+  },
+  "4122305": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 20.1
+  },
+  "4122404": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 55.4
+  },
+  "4122503": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 34.1
+  },
+  "4122602": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 18.5
+  },
+  "4122651": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 77.2
+  },
+  "4122701": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 36.2
+  },
+  "4122800": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 26.9
+  },
+  "4122909": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 53.7
+  },
+  "4123006": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 21.1
+  },
+  "4123105": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 61.9
+  },
+  "4123204": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 68.0
+  },
+  "4123303": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 53.8
+  },
+  "4123402": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 39.0
+  },
+  "4123501": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 49.0
+  },
+  "4123600": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 25.1
+  },
+  "4123709": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 41.8
+  },
+  "4123808": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 33.0
+  },
+  "4123824": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 42.3
+  },
+  "4123857": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 52.8
+  },
+  "4123907": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 87.3
+  },
+  "4123956": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 29.1
+  },
+  "4124020": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 69.9
+  },
+  "4124053": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 74.6
+  },
+  "4124004": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 56.0
+  },
+  "4124103": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 54.0
+  },
+  "4124202": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 23.1
+  },
+  "4124301": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 50.5
+  },
+  "4124400": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 24.7
+  },
+  "4124509": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 34.7
+  },
+  "4126207": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 44.7
+  },
+  "4126256": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 9.7
+  },
+  "4126272": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 42.8
+  },
+  "4126306": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 76.5
+  },
+  "4126355": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 39.3
+  },
+  "4126405": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 117.0
+  },
+  "4126504": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 96.1
+  },
+  "4126603": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 42.3
+  },
+  "4126652": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 37.3
+  },
+  "4124608": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 46.3
+  },
+  "4124707": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 61.1
+  },
+  "4125209": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 16.4
+  },
+  "4125308": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 39.4
+  },
+  "4125357": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 88.7
+  },
+  "4125407": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 55.8
+  },
+  "4125456": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 32.9
+  },
+  "4125506": {
+   "atencao_mm": 70.9,
+   "alerta_mm": 113.8,
+   "estacao": "A807",
+   "dist_km": 27.5
+  },
+  "4124806": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 31.2
+  },
+  "4124905": {
+   "atencao_mm": 71.3,
+   "alerta_mm": 116.6,
+   "estacao": "A850",
+   "dist_km": 28.6
+  },
+  "4125001": {
+   "atencao_mm": 91.5,
+   "alerta_mm": 151.0,
+   "estacao": "A822",
+   "dist_km": 50.4
+  },
+  "4125100": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 20.3
+  },
+  "4125555": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 32.6
+  },
+  "4125605": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 11.1
+  },
+  "4125704": {
+   "atencao_mm": 88.0,
+   "alerta_mm": 145.8,
+   "estacao": "A855",
+   "dist_km": 63.4
+  },
+  "4125753": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 43.7
+  },
+  "4125803": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 49.2
+  },
+  "4125902": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 33.5
+  },
+  "4126009": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 65.7
+  },
+  "4126108": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 44.0
+  },
+  "4126678": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 88.8
+  },
+  "4126702": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 49.1
+  },
+  "4126801": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 33.6
+  },
+  "4126900": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 20.9
+  },
+  "4127007": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 56.1
+  },
+  "4127106": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 31.9
+  },
+  "4127205": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 56.5
+  },
+  "4127304": {
+   "atencao_mm": 68.2,
+   "alerta_mm": 126.4,
+   "estacao": "A849",
+   "dist_km": 23.6
+  },
+  "4127403": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 36.3
+  },
+  "4127502": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 49.4
+  },
+  "4127601": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 51.1
+  },
+  "4127700": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 30.9
+  },
+  "4127809": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 22.8
+  },
+  "4127858": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 31.5
+  },
+  "4127882": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 122.4,
+   "estacao": "B806",
+   "dist_km": 48.6
+  },
+  "4127908": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 39.8
+  },
+  "4127957": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 52.8
+  },
+  "4127965": {
+   "atencao_mm": 75.4,
+   "alerta_mm": 128.4,
+   "estacao": "A818",
+   "dist_km": 63.0
+  },
+  "4128005": {
+   "atencao_mm": 83.5,
+   "alerta_mm": 142.2,
+   "estacao": "B803",
+   "dist_km": 23.3
+  },
+  "4128104": {
+   "atencao_mm": 82.0,
+   "alerta_mm": 134.9,
+   "estacao": "A869",
+   "dist_km": 60.8
+  },
+  "4128302": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 41.7
+  },
+  "4128203": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 42.4
+  },
+  "4128401": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 90.7
+  },
+  "4128534": {
+   "atencao_mm": 76.9,
+   "alerta_mm": 117.5,
+   "estacao": "A872",
+   "dist_km": 10.5
+  },
+  "4128559": {
+   "atencao_mm": 86.3,
+   "alerta_mm": 133.5,
+   "estacao": "A820",
+   "dist_km": 53.7
+  },
+  "4128609": {
+   "atencao_mm": 105.5,
+   "alerta_mm": 205.0,
+   "estacao": "A843",
+   "dist_km": 24.3
+  },
+  "4128658": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 192.8,
+   "estacao": "B804",
+   "dist_km": 17.0
+  },
+  "4128708": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 48.2
+  },
+  "4128500": {
+   "atencao_mm": 71.8,
+   "alerta_mm": 120.3,
+   "estacao": "A871",
+   "dist_km": 41.4
+  },
+  "4128807": {
+   "atencao_mm": 71.6,
+   "alerta_mm": 126.6,
+   "estacao": "A825",
+   "dist_km": 74.4
+  },
+  "4101150": {
+   "atencao_mm": 81.8,
+   "alerta_mm": 122.4,
+   "estacao": "A835",
+   "dist_km": 24.0
+  },
+  "4300034": {
+   "atencao_mm": 73.8,
+   "alerta_mm": 121.7,
+   "estacao": "A827",
+   "dist_km": 39.8
+  },
+  "4300109": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 49.5
+  },
+  "4300208": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 40.0
+  },
+  "4300307": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 39.1
+  },
+  "4300406": {
+   "atencao_mm": 85.3,
+   "alerta_mm": 156.8,
+   "estacao": "A826",
+   "dist_km": 30.6
+  },
+  "4300455": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 26.4
+  },
+  "4300471": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 46.5
+  },
+  "4300505": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 41.3
+  },
+  "4300554": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 20.2
+  },
+  "4300570": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 31.2
+  },
+  "4300604": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 15.3
+  },
+  "4300638": {
+   "atencao_mm": 77.8,
+   "alerta_mm": 152.4,
+   "estacao": "A893",
+   "dist_km": 35.6
+  },
+  "4300646": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 23.2
+  },
+  "4300661": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 38.0
+  },
+  "4300703": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 31.8
+  },
+  "4300802": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 38.0
+  },
+  "4300851": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 27.4
+  },
+  "4300877": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 13.4
+  },
+  "4300901": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 29.7
+  },
+  "4301305": {
+   "atencao_mm": 82.2,
+   "alerta_mm": 125.0,
+   "estacao": "A836",
+   "dist_km": 57.7
+  },
+  "4301008": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 16.9
+  },
+  "4301073": {
+   "atencao_mm": 80.6,
+   "alerta_mm": 142.7,
+   "estacao": "A811",
+   "dist_km": 30.0
+  },
+  "4301057": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 24.4
+  },
+  "4301206": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 66.5
+  },
+  "4301107": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 57.6
+  },
+  "4301404": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 34.9
+  },
+  "4301503": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 33.1
+  },
+  "4301602": {
+   "atencao_mm": 73.8,
+   "alerta_mm": 121.7,
+   "estacao": "A827",
+   "dist_km": 12.6
+  },
+  "4301636": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 26.9
+  },
+  "4301958": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 29.7
+  },
+  "4301859": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 39.4
+  },
+  "4301875": {
+   "atencao_mm": 69.1,
+   "alerta_mm": 113.0,
+   "estacao": "A809",
+   "dist_km": 42.3
+  },
+  "4301909": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 40.1
+  },
+  "4301925": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 29.9
+  },
+  "4301800": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 43.5
+  },
+  "4302006": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 28.8
+  },
+  "4301651": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 25.1
+  },
+  "4301701": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 14.7
+  },
+  "4301750": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 43.7
+  },
+  "4302055": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 38.2
+  },
+  "4302105": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 4.6
+  },
+  "4302154": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 24.7
+  },
+  "4302204": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 36.2
+  },
+  "4302220": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 17.1
+  },
+  "4302238": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 35.8
+  },
+  "4302253": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 18.6
+  },
+  "4302303": {
+   "atencao_mm": 70.1,
+   "alerta_mm": 104.2,
+   "estacao": "A829",
+   "dist_km": 39.4
+  },
+  "4302352": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 36.9
+  },
+  "4302378": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 34.9
+  },
+  "4302402": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 22.9
+  },
+  "4302451": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 51.1
+  },
+  "4302501": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 27.1
+  },
+  "4302584": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 28.8
+  },
+  "4302600": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 30.6
+  },
+  "4302659": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 21.9
+  },
+  "4302709": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 50.2
+  },
+  "4302907": {
+   "atencao_mm": 97.3,
+   "alerta_mm": 180.9,
+   "estacao": "A889",
+   "dist_km": 26.5
+  },
+  "4303004": {
+   "atencao_mm": 77.8,
+   "alerta_mm": 152.4,
+   "estacao": "A893",
+   "dist_km": 58.0
+  },
+  "4303103": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 16.7
+  },
+  "4303202": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 48.5
+  },
+  "4303301": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 31.1
+  },
+  "4303400": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 17.0
+  },
+  "4303509": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 13.5
+  },
+  "4303558": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 35.3
+  },
+  "4303608": {
+   "atencao_mm": 79.0,
+   "alerta_mm": 174.3,
+   "estacao": "A897",
+   "dist_km": 1.7
+  },
+  "4303673": {
+   "atencao_mm": 90.0,
+   "alerta_mm": 155.5,
+   "estacao": "A880",
+   "dist_km": 31.7
+  },
+  "4303707": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 39.3
+  },
+  "4303806": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 35.8
+  },
+  "4303905": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 1.6
+  },
+  "4304002": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 21.1
+  },
+  "4304101": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 28.5
+  },
+  "4304200": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 46.0
+  },
+  "4304358": {
+   "atencao_mm": 73.8,
+   "alerta_mm": 121.7,
+   "estacao": "A827",
+   "dist_km": 34.0
+  },
+  "4304408": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 5.4
+  },
+  "4304507": {
+   "atencao_mm": 80.6,
+   "alerta_mm": 142.7,
+   "estacao": "A811",
+   "dist_km": 20.9
+  },
+  "4304606": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 15.8
+  },
+  "4304614": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 42.2
+  },
+  "4304689": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 28.3
+  },
+  "4304697": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 24.3
+  },
+  "4304671": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 38.7
+  },
+  "4304622": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 14.5
+  },
+  "4304630": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 38.5
+  },
+  "4304655": {
+   "atencao_mm": 94.5,
+   "alerta_mm": 152.6,
+   "estacao": "A833",
+   "dist_km": 39.2
+  },
+  "4304663": {
+   "atencao_mm": 77.0,
+   "alerta_mm": 123.4,
+   "estacao": "A887",
+   "dist_km": 12.9
+  },
+  "4304705": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 45.2
+  },
+  "4304713": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 33.2
+  },
+  "4304804": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 17.7
+  },
+  "4304853": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 37.1
+  },
+  "4304903": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 15.3
+  },
+  "4304952": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 21.9
+  },
+  "4305009": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 42.0
+  },
+  "4305108": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 35.2
+  },
+  "4302808": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 181.3,
+   "estacao": "A812",
+   "dist_km": 5.6
+  },
+  "4305116": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 32.5
+  },
+  "4305124": {
+   "atencao_mm": 80.6,
+   "alerta_mm": 142.7,
+   "estacao": "A811",
+   "dist_km": 37.4
+  },
+  "4305132": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 65.2
+  },
+  "4305157": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 36.0
+  },
+  "4305173": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 25.9
+  },
+  "4305207": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 38.3
+  },
+  "4305306": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 28.1
+  },
+  "4305355": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 37.3
+  },
+  "4305371": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 43.7
+  },
+  "4305405": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 18.9
+  },
+  "4305447": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 16.6
+  },
+  "4305439": {
+   "atencao_mm": 62.7,
+   "alerta_mm": 106.9,
+   "estacao": "A899",
+   "dist_km": 10.6
+  },
+  "4305454": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 18.2
+  },
+  "4305504": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 40.2
+  },
+  "4305587": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 7.7
+  },
+  "4305603": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 23.2
+  },
+  "4305702": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 32.2
+  },
+  "4305801": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 41.5
+  },
+  "4305835": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 43.1
+  },
+  "4305850": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 36.5
+  },
+  "4305871": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 43.6
+  },
+  "4305900": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 15.6
+  },
+  "4305934": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 21.0
+  },
+  "4305959": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 24.6
+  },
+  "4305975": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 13.5
+  },
+  "4306007": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 50.2
+  },
+  "4306056": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 28.9
+  },
+  "4306072": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 18.1
+  },
+  "4306106": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 15.5
+  },
+  "4306130": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 33.1
+  },
+  "4306205": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 22.8
+  },
+  "4304309": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 27.7
+  },
+  "4306304": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 32.6
+  },
+  "4306320": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 48.8
+  },
+  "4306353": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 26.5
+  },
+  "4306379": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 43.7
+  },
+  "4306403": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 8.6
+  },
+  "4306429": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 32.0
+  },
+  "4306452": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 30.3
+  },
+  "4306502": {
+   "atencao_mm": 77.8,
+   "alerta_mm": 152.4,
+   "estacao": "A893",
+   "dist_km": 31.7
+  },
+  "4306601": {
+   "atencao_mm": 76.3,
+   "alerta_mm": 127.4,
+   "estacao": "A881",
+   "dist_km": 7.7
+  },
+  "4306551": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 11.8
+  },
+  "4306700": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 40.4
+  },
+  "4306734": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 40.8
+  },
+  "4306759": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 41.9
+  },
+  "4306767": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 30.7
+  },
+  "4306809": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 27.8
+  },
+  "4306908": {
+   "atencao_mm": 77.8,
+   "alerta_mm": 152.4,
+   "estacao": "A893",
+   "dist_km": 17.0
+  },
+  "4306924": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 48.0
+  },
+  "4306957": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 44.0
+  },
+  "4306932": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 63.2
+  },
+  "4306973": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 19.0
+  },
+  "4307005": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 5.0
+  },
+  "4307054": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 26.3
+  },
+  "4307203": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 30.3
+  },
+  "4307302": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 15.7
+  },
+  "4307401": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 39.7
+  },
+  "4307450": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 57.6
+  },
+  "4307500": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 27.8
+  },
+  "4307559": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 29.8
+  },
+  "4307708": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 22.3
+  },
+  "4307807": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 11.5
+  },
+  "4307815": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 63.6
+  },
+  "4307609": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 12.3
+  },
+  "4307831": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 56.2
+  },
+  "4307864": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 24.8
+  },
+  "4307906": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 17.1
+  },
+  "4308003": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 30.7
+  },
+  "4308052": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 32.5
+  },
+  "4308078": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 15.7
+  },
+  "4308102": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 32.6
+  },
+  "4308201": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 33.8
+  },
+  "4308250": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 33.8
+  },
+  "4308300": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 23.1
+  },
+  "4308409": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 34.6
+  },
+  "4308433": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 30.3
+  },
+  "4308458": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 31.2
+  },
+  "4308508": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 9.3
+  },
+  "4308607": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 9.8
+  },
+  "4308656": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 59.9
+  },
+  "4308706": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 19.8
+  },
+  "4308805": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 45.0
+  },
+  "4308854": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 39.3
+  },
+  "4308904": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 24.6
+  },
+  "4309001": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 25.1
+  },
+  "4309050": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 36.6
+  },
+  "4309100": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 7.0
+  },
+  "4309159": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 48.3
+  },
+  "4309126": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 48.6
+  },
+  "4309209": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 26.5
+  },
+  "4309258": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 25.0
+  },
+  "4309407": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 16.9
+  },
+  "4309506": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 38.4
+  },
+  "4309308": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 28.5
+  },
+  "4309555": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 37.6
+  },
+  "4307104": {
+   "atencao_mm": 82.2,
+   "alerta_mm": 125.0,
+   "estacao": "A836",
+   "dist_km": 57.2
+  },
+  "4309571": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 54.9
+  },
+  "4309605": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 32.5
+  },
+  "4309654": {
+   "atencao_mm": 73.8,
+   "alerta_mm": 121.7,
+   "estacao": "A827",
+   "dist_km": 16.2
+  },
+  "4309704": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 36.0
+  },
+  "4309753": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 63.7
+  },
+  "4309803": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 30.2
+  },
+  "4309902": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 20.8
+  },
+  "4309951": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 28.0
+  },
+  "4310009": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 8.7
+  },
+  "4310108": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 21.6
+  },
+  "4310207": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 38.1
+  },
+  "4310306": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 36.3
+  },
+  "4310330": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 9.3
+  },
+  "4310363": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 12.5
+  },
+  "4310405": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 27.9
+  },
+  "4310413": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 23.5
+  },
+  "4310462": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 32.6
+  },
+  "4310439": {
+   "atencao_mm": 90.0,
+   "alerta_mm": 155.5,
+   "estacao": "A880",
+   "dist_km": 46.4
+  },
+  "4310504": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 24.9
+  },
+  "4310538": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 16.9
+  },
+  "4310553": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 52.8
+  },
+  "4310579": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 32.6
+  },
+  "4310603": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 120.9,
+   "estacao": "A830",
+   "dist_km": 64.5
+  },
+  "4310652": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 43.4
+  },
+  "4310702": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 33.9
+  },
+  "4310751": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 26.9
+  },
+  "4310801": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 13.5
+  },
+  "4310850": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 30.6
+  },
+  "4310876": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 43.6
+  },
+  "4310900": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 27.4
+  },
+  "4311106": {
+   "atencao_mm": 97.3,
+   "alerta_mm": 180.9,
+   "estacao": "A889",
+   "dist_km": 27.5
+  },
+  "4311007": {
+   "atencao_mm": 82.2,
+   "alerta_mm": 125.0,
+   "estacao": "A836",
+   "dist_km": 14.4
+  },
+  "4311122": {
+   "atencao_mm": 79.0,
+   "alerta_mm": 174.3,
+   "estacao": "A897",
+   "dist_km": 23.5
+  },
+  "4311130": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 138.8,
+   "estacao": "A886",
+   "dist_km": 51.1
+  },
+  "4311155": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 138.8,
+   "estacao": "A886",
+   "dist_km": 48.0
+  },
+  "4311205": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 138.8,
+   "estacao": "A886",
+   "dist_km": 25.3
+  },
+  "4311239": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 70.2
+  },
+  "4311304": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 1.1
+  },
+  "4311270": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 28.6
+  },
+  "4311254": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 48.5
+  },
+  "4311403": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 17.6
+  },
+  "4311429": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 27.3
+  },
+  "4311502": {
+   "atencao_mm": 89.3,
+   "alerta_mm": 162.3,
+   "estacao": "A832",
+   "dist_km": 50.2
+  },
+  "4311601": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 39.8
+  },
+  "4311627": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 17.9
+  },
+  "4311643": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 27.9
+  },
+  "4311700": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 48.3
+  },
+  "4311734": {
+   "atencao_mm": 79.0,
+   "alerta_mm": 174.3,
+   "estacao": "A897",
+   "dist_km": 27.8
+  },
+  "4311759": {
+   "atencao_mm": 85.3,
+   "alerta_mm": 156.8,
+   "estacao": "A826",
+   "dist_km": 31.4
+  },
+  "4311775": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 42.4
+  },
+  "4311791": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 29.1
+  },
+  "4311809": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 28.8
+  },
+  "4311908": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 40.5
+  },
+  "4311981": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 48.9
+  },
+  "4312005": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 36.6
+  },
+  "4312054": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 35.7
+  },
+  "4312104": {
+   "atencao_mm": 97.3,
+   "alerta_mm": 180.9,
+   "estacao": "A889",
+   "dist_km": 28.6
+  },
+  "4312138": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 20.8
+  },
+  "4312153": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 31.3
+  },
+  "4312179": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 35.4
+  },
+  "4312203": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 48.3
+  },
+  "4311718": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 120.9,
+   "estacao": "A830",
+   "dist_km": 51.6
+  },
+  "4312252": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 37.1
+  },
+  "4312302": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 33.0
+  },
+  "4312351": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 18.0
+  },
+  "4312377": {
+   "atencao_mm": 90.0,
+   "alerta_mm": 155.5,
+   "estacao": "A880",
+   "dist_km": 22.2
+  },
+  "4312385": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 12.1
+  },
+  "4312401": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 42.5
+  },
+  "4312427": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 21.8
+  },
+  "4312443": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 21.2
+  },
+  "4312450": {
+   "atencao_mm": 80.6,
+   "alerta_mm": 142.7,
+   "estacao": "A811",
+   "dist_km": 26.7
+  },
+  "4312476": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 17.0
+  },
+  "4312500": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 98.7
+  },
+  "4312617": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 33.1
+  },
+  "4312625": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 28.5
+  },
+  "4312609": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 27.4
+  },
+  "4312674": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 32.6
+  },
+  "4312708": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 38.2
+  },
+  "4312757": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 29.3
+  },
+  "4312807": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 13.7
+  },
+  "4312906": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 11.6
+  },
+  "4312955": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 35.0
+  },
+  "4313003": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 32.7
+  },
+  "4313011": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 42.8
+  },
+  "4313037": {
+   "atencao_mm": 94.5,
+   "alerta_mm": 152.6,
+   "estacao": "A833",
+   "dist_km": 24.5
+  },
+  "4313060": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 18.7
+  },
+  "4313102": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 43.9
+  },
+  "4313201": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 25.2
+  },
+  "4313300": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 26.4
+  },
+  "4313086": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 28.3
+  },
+  "4313334": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 26.1
+  },
+  "4313359": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 22.9
+  },
+  "4313375": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 25.5
+  },
+  "4313490": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 20.1
+  },
+  "4313391": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 60.3
+  },
+  "4313409": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 6.9
+  },
+  "4313425": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 34.4
+  },
+  "4313441": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 31.9
+  },
+  "4313466": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 32.3
+  },
+  "4312658": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 35.2
+  },
+  "4313508": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 16.5
+  },
+  "4313607": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 51.9
+  },
+  "4313656": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 49.3
+  },
+  "4313706": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 6.6
+  },
+  "4313805": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 17.5
+  },
+  "4313904": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 34.6
+  },
+  "4313953": {
+   "atencao_mm": 77.8,
+   "alerta_mm": 152.4,
+   "estacao": "A893",
+   "dist_km": 34.9
+  },
+  "4314001": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 14.6
+  },
+  "4314027": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 57.9
+  },
+  "4314035": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 35.6
+  },
+  "4314050": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 20.1
+  },
+  "4314068": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 67.4
+  },
+  "4314100": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 6.7
+  },
+  "4314076": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 18.4
+  },
+  "4314134": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 10.5
+  },
+  "4314159": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 16.3
+  },
+  "4314175": {
+   "atencao_mm": 73.8,
+   "alerta_mm": 121.7,
+   "estacao": "A827",
+   "dist_km": 62.5
+  },
+  "4314209": {
+   "atencao_mm": 77.0,
+   "alerta_mm": 123.4,
+   "estacao": "A887",
+   "dist_km": 47.5
+  },
+  "4314308": {
+   "atencao_mm": 86.7,
+   "alerta_mm": 183.6,
+   "estacao": "A853",
+   "dist_km": 18.4
+  },
+  "4314407": {
+   "atencao_mm": 77.0,
+   "alerta_mm": 123.4,
+   "estacao": "A887",
+   "dist_km": 26.3
+  },
+  "4314423": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 23.9
+  },
+  "4314456": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 23.9
+  },
+  "4314472": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 138.8,
+   "estacao": "A886",
+   "dist_km": 52.7
+  },
+  "4314464": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 50.3
+  },
+  "4314498": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 28.2
+  },
+  "4314506": {
+   "atencao_mm": 73.8,
+   "alerta_mm": 121.7,
+   "estacao": "A827",
+   "dist_km": 57.2
+  },
+  "4314548": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 10.6
+  },
+  "4314555": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 48.1
+  },
+  "4314605": {
+   "atencao_mm": 80.6,
+   "alerta_mm": 142.7,
+   "estacao": "A811",
+   "dist_km": 38.4
+  },
+  "4314704": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 35.3
+  },
+  "4314787": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 20.1
+  },
+  "4314779": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 31.3
+  },
+  "4314902": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 4.1
+  },
+  "4315008": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 49.9
+  },
+  "4315057": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 34.9
+  },
+  "4315073": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 43.9
+  },
+  "4315107": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 56.7
+  },
+  "4314803": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 18.0
+  },
+  "4315131": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 44.9
+  },
+  "4314753": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 17.9
+  },
+  "4315149": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 19.7
+  },
+  "4315156": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 46.1
+  },
+  "4315172": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 37.8
+  },
+  "4315206": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 43.9
+  },
+  "4315305": {
+   "atencao_mm": 70.0,
+   "alerta_mm": 114.1,
+   "estacao": "A831",
+   "dist_km": 29.1
+  },
+  "4315313": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 26.0
+  },
+  "4315321": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 138.8,
+   "estacao": "A886",
+   "dist_km": 34.0
+  },
+  "4315354": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 11.2
+  },
+  "4315404": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 28.0
+  },
+  "4315453": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 42.9
+  },
+  "4315503": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 37.7
+  },
+  "4315602": {
+   "atencao_mm": 73.4,
+   "alerta_mm": 122.9,
+   "estacao": "A802",
+   "dist_km": 27.0
+  },
+  "4315701": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 17.3
+  },
+  "4315552": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 30.4
+  },
+  "4315750": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 49.6
+  },
+  "4315800": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 21.2
+  },
+  "4315909": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 26.5
+  },
+  "4315958": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 22.0
+  },
+  "4316006": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 39.4
+  },
+  "4316105": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 47.0
+  },
+  "4316204": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 42.9
+  },
+  "4316303": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 41.3
+  },
+  "4316402": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 130.0,
+   "estacao": "A804",
+   "dist_km": 54.6
+  },
+  "4316428": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 29.7
+  },
+  "4316436": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 29.9
+  },
+  "4316451": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 48.1
+  },
+  "4316477": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 38.4
+  },
+  "4316501": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 28.9
+  },
+  "4316600": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 41.2
+  },
+  "4317103": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 130.0,
+   "estacao": "A804",
+   "dist_km": 15.6
+  },
+  "4316709": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 35.3
+  },
+  "4316733": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 38.1
+  },
+  "4316758": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 29.4
+  },
+  "4316808": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 25.5
+  },
+  "4316972": {
+   "atencao_mm": 89.3,
+   "alerta_mm": 162.3,
+   "estacao": "A832",
+   "dist_km": 20.8
+  },
+  "4316907": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 12.1
+  },
+  "4316956": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 18.1
+  },
+  "4317202": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 4.9
+  },
+  "4317251": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 17.4
+  },
+  "4317301": {
+   "atencao_mm": 62.7,
+   "alerta_mm": 106.9,
+   "estacao": "A899",
+   "dist_km": 72.7
+  },
+  "4317004": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 181.3,
+   "estacao": "A812",
+   "dist_km": 41.1
+  },
+  "4317400": {
+   "atencao_mm": 94.5,
+   "alerta_mm": 152.6,
+   "estacao": "A833",
+   "dist_km": 11.3
+  },
+  "4317608": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 43.3
+  },
+  "4317707": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 46.3
+  },
+  "4317558": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 26.8
+  },
+  "4317756": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 31.4
+  },
+  "4317806": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 6.0
+  },
+  "4317905": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 26.2
+  },
+  "4317954": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 36.3
+  },
+  "4317509": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 47.3
+  },
+  "4319901": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 9.2
+  },
+  "4320008": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 18.0
+  },
+  "4320107": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 41.7
+  },
+  "4320206": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 13.5
+  },
+  "4320230": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 28.1
+  },
+  "4320263": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 62.7
+  },
+  "4320305": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 13.0
+  },
+  "4320321": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 22.2
+  },
+  "4320354": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 29.7
+  },
+  "4320404": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 5.9
+  },
+  "4320503": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 25.6
+  },
+  "4320552": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 42.8
+  },
+  "4320578": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 33.3
+  },
+  "4320602": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 33.1
+  },
+  "4320651": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 17.8
+  },
+  "4320677": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 50.8
+  },
+  "4320701": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 76.3
+  },
+  "4320800": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 2.5
+  },
+  "4318002": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 120.9,
+   "estacao": "A830",
+   "dist_km": 23.9
+  },
+  "4318051": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 18.6
+  },
+  "4318101": {
+   "atencao_mm": 94.5,
+   "alerta_mm": 152.6,
+   "estacao": "A833",
+   "dist_km": 37.1
+  },
+  "4318200": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 32.1
+  },
+  "4318309": {
+   "atencao_mm": 89.3,
+   "alerta_mm": 162.3,
+   "estacao": "A832",
+   "dist_km": 6.6
+  },
+  "4318408": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 58.1
+  },
+  "4318440": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 27.7
+  },
+  "4318457": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 22.9
+  },
+  "4318465": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 34.7
+  },
+  "4318481": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 24.1
+  },
+  "4318499": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 33.9
+  },
+  "4318507": {
+   "atencao_mm": 73.4,
+   "alerta_mm": 122.9,
+   "estacao": "A802",
+   "dist_km": 58.9
+  },
+  "4318606": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 49.9
+  },
+  "4318614": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 34.5
+  },
+  "4318622": {
+   "atencao_mm": 70.1,
+   "alerta_mm": 104.2,
+   "estacao": "A829",
+   "dist_km": 14.3
+  },
+  "4318424": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 48.3
+  },
+  "4318432": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 26.0
+  },
+  "4318705": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 12.0
+  },
+  "4318804": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 54.7
+  },
+  "4318903": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 7.0
+  },
+  "4319000": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 50.7
+  },
+  "4319109": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 21.1
+  },
+  "4319125": {
+   "atencao_mm": 84.6,
+   "alerta_mm": 142.3,
+   "estacao": "A803",
+   "dist_km": 32.1
+  },
+  "4319158": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 51.7
+  },
+  "4319208": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 37.1
+  },
+  "4319307": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 47.7
+  },
+  "4319356": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 28.8
+  },
+  "4319364": {
+   "atencao_mm": 86.9,
+   "alerta_mm": 154.6,
+   "estacao": "A856",
+   "dist_km": 18.0
+  },
+  "4319372": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 34.4
+  },
+  "4319406": {
+   "atencao_mm": 97.3,
+   "alerta_mm": 180.9,
+   "estacao": "A889",
+   "dist_km": 45.2
+  },
+  "4319505": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 28.0
+  },
+  "4319604": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 181.3,
+   "estacao": "A812",
+   "dist_km": 43.5
+  },
+  "4319703": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 27.5
+  },
+  "4319711": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 25.4
+  },
+  "4319737": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 13.0
+  },
+  "4319752": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 29.2
+  },
+  "4319802": {
+   "atencao_mm": 97.3,
+   "alerta_mm": 180.9,
+   "estacao": "A889",
+   "dist_km": 5.8
+  },
+  "4320453": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 41.1
+  },
+  "4320859": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 26.2
+  },
+  "4320909": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 43.0
+  },
+  "4321006": {
+   "atencao_mm": 99.0,
+   "alerta_mm": 158.4,
+   "estacao": "A883",
+   "dist_km": 24.5
+  },
+  "4321105": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 40.8
+  },
+  "4321204": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 135.3,
+   "estacao": "A884",
+   "dist_km": 29.4
+  },
+  "4321303": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 32.7
+  },
+  "4321329": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 5.7
+  },
+  "4321352": {
+   "atencao_mm": 77.4,
+   "alerta_mm": 158.7,
+   "estacao": "A838",
+   "dist_km": 89.9
+  },
+  "4321402": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 33.3
+  },
+  "4321436": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 42.4
+  },
+  "4321451": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 5.2
+  },
+  "4321469": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 31.2
+  },
+  "4321477": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 62.0
+  },
+  "4321493": {
+   "atencao_mm": 97.3,
+   "alerta_mm": 180.9,
+   "estacao": "A889",
+   "dist_km": 45.7
+  },
+  "4321501": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 7.7
+  },
+  "4321600": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 8.3
+  },
+  "4321626": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 31.5
+  },
+  "4321956": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 55.0
+  },
+  "4322004": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 44.9
+  },
+  "4321634": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 22.2
+  },
+  "4321667": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 25.9
+  },
+  "4321709": {
+   "atencao_mm": 97.2,
+   "alerta_mm": 182.4,
+   "estacao": "A879",
+   "dist_km": 13.4
+  },
+  "4321832": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 35.2
+  },
+  "4321857": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 52.2
+  },
+  "4321907": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 172.4,
+   "estacao": "A805",
+   "dist_km": 47.6
+  },
+  "4321808": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 22.2
+  },
+  "4322103": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 23.2
+  },
+  "4322152": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 44.4
+  },
+  "4322186": {
+   "atencao_mm": 85.6,
+   "alerta_mm": 149.6,
+   "estacao": "A844",
+   "dist_km": 32.5
+  },
+  "4322202": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 138.8,
+   "estacao": "A886",
+   "dist_km": 18.8
+  },
+  "4322251": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 36.0
+  },
+  "4322301": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 18.7
+  },
+  "4322327": {
+   "atencao_mm": 77.0,
+   "alerta_mm": 123.4,
+   "estacao": "A887",
+   "dist_km": 43.5
+  },
+  "4322343": {
+   "atencao_mm": 84.4,
+   "alerta_mm": 161.2,
+   "estacao": "A810",
+   "dist_km": 28.3
+  },
+  "4322376": {
+   "atencao_mm": 94.5,
+   "alerta_mm": 152.6,
+   "estacao": "A833",
+   "dist_km": 30.1
+  },
+  "4322350": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 16.4
+  },
+  "4322400": {
+   "atencao_mm": 69.1,
+   "alerta_mm": 113.0,
+   "estacao": "A809",
+   "dist_km": 34.0
+  },
+  "4322509": {
+   "atencao_mm": 90.0,
+   "alerta_mm": 155.5,
+   "estacao": "A880",
+   "dist_km": 16.3
+  },
+  "4322541": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 35.1
+  },
+  "4322525": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 26.4
+  },
+  "4322533": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 43.3
+  },
+  "4322558": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 24.1
+  },
+  "4322608": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 37.4
+  },
+  "4322707": {
+   "atencao_mm": 80.0,
+   "alerta_mm": 152.7,
+   "estacao": "A813",
+   "dist_km": 23.3
+  },
+  "4322806": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 22.4
+  },
+  "4322855": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 33.7
+  },
+  "4322905": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 32.1
+  },
+  "4323002": {
+   "atencao_mm": 76.0,
+   "alerta_mm": 145.2,
+   "estacao": "A801",
+   "dist_km": 31.9
+  },
+  "4323101": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 25.1
+  },
+  "4323200": {
+   "atencao_mm": 96.6,
+   "alerta_mm": 170.2,
+   "estacao": "A837",
+   "dist_km": 36.9
+  },
+  "4323309": {
+   "atencao_mm": 81.9,
+   "alerta_mm": 171.3,
+   "estacao": "A840",
+   "dist_km": 34.2
+  },
+  "4323358": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 27.8
+  },
+  "4323408": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 31.8
+  },
+  "4323457": {
+   "atencao_mm": 89.3,
+   "alerta_mm": 162.3,
+   "estacao": "A832",
+   "dist_km": 41.4
+  },
+  "4323507": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 11.3
+  },
+  "4323606": {
+   "atencao_mm": 97.6,
+   "alerta_mm": 216.3,
+   "estacao": "A894",
+   "dist_km": 15.4
+  },
+  "4323705": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 30.5
+  },
+  "4323754": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 139.3,
+   "estacao": "A852",
+   "dist_km": 48.8
+  },
+  "4323770": {
+   "atencao_mm": 96.0,
+   "alerta_mm": 175.4,
+   "estacao": "A882",
+   "dist_km": 9.1
+  },
+  "4323804": {
+   "atencao_mm": 72.9,
+   "alerta_mm": 130.2,
+   "estacao": "A834",
+   "dist_km": 23.6
+  },
+  "4300059": {
+   "atencao_mm": 95.8,
+   "alerta_mm": 172.6,
+   "estacao": "A839",
+   "dist_km": 34.4
+  },
+  "4301552": {
+   "atencao_mm": 91.9,
+   "alerta_mm": 142.7,
+   "estacao": "A828",
+   "dist_km": 23.3
+  },
+  "4200051": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 26.8
+  },
+  "4200101": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 18.5
+  },
+  "4200200": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 18.0
+  },
+  "4200309": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 12.3
+  },
+  "4200705": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 28.5
+  },
+  "4200754": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 45.2
+  },
+  "4200804": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 40.6
+  },
+  "4200903": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 15.3
+  },
+  "4201000": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 40.2
+  },
+  "4201109": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 24.4
+  },
+  "4201208": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 24.1
+  },
+  "4201257": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 25.3
+  },
+  "4201273": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 31.3
+  },
+  "4201307": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 43.6
+  },
+  "4201406": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 3.1
+  },
+  "4201505": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 44.1
+  },
+  "4201604": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 35.3
+  },
+  "4201653": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 15.3
+  },
+  "4201703": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 14.3
+  },
+  "4201802": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 9.4
+  },
+  "4201901": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 11.6
+  },
+  "4201950": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 10.1
+  },
+  "4202057": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 41.4
+  },
+  "4202008": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 15.3
+  },
+  "4202073": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 24.7
+  },
+  "4212809": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 21.7
+  },
+  "4220000": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 26.5
+  },
+  "4202081": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 53.4
+  },
+  "4202099": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 47.6
+  },
+  "4202107": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 32.4
+  },
+  "4202131": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 65.8
+  },
+  "4202156": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 62.8
+  },
+  "4202206": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 20.9
+  },
+  "4202305": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 19.9
+  },
+  "4202404": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 17.4
+  },
+  "4202438": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 42.3
+  },
+  "4202503": {
+   "atencao_mm": 83.2,
+   "alerta_mm": 125.9,
+   "estacao": "A815",
+   "dist_km": 29.3
+  },
+  "4202537": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 23.0
+  },
+  "4202578": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 63.6
+  },
+  "4202602": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 39.0
+  },
+  "4202453": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 33.5
+  },
+  "4202701": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 36.7
+  },
+  "4202800": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 35.3
+  },
+  "4202859": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 25.8
+  },
+  "4202875": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 24.6
+  },
+  "4202909": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 24.8
+  },
+  "4203105": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 44.4
+  },
+  "4203154": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 22.1
+  },
+  "4203204": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 14.6
+  },
+  "4203303": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 38.8
+  },
+  "4203402": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 43.2
+  },
+  "4203501": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 53.3
+  },
+  "4203600": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 3.8
+  },
+  "4203709": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 32.0
+  },
+  "4203808": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 49.5
+  },
+  "4203907": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 28.0
+  },
+  "4203956": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 21.5
+  },
+  "4203253": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 39.3
+  },
+  "4204004": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 19.4
+  },
+  "4204103": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 28.9
+  },
+  "4203006": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 11.7
+  },
+  "4204152": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 31.0
+  },
+  "4204178": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 51.7
+  },
+  "4204194": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 20.3
+  },
+  "4204202": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 4.6
+  },
+  "4204251": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 7.6
+  },
+  "4204301": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 45.4
+  },
+  "4204350": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 12.1
+  },
+  "4204400": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 24.0
+  },
+  "4204459": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 34.6
+  },
+  "4204558": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 23.3
+  },
+  "4204509": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 32.5
+  },
+  "4204608": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 21.3
+  },
+  "4204707": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 60.1
+  },
+  "4204756": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 48.2
+  },
+  "4204806": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 1.4
+  },
+  "4204905": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 60.0
+  },
+  "4205001": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 10.9
+  },
+  "4205100": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 36.1
+  },
+  "4205159": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 36.6
+  },
+  "4205175": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 28.1
+  },
+  "4205191": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 16.3
+  },
+  "4205209": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 18.4
+  },
+  "4205308": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 18.6
+  },
+  "4205357": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 60.8
+  },
+  "4205407": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 11.0
+  },
+  "4205431": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 50.3
+  },
+  "4205456": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 16.7
+  },
+  "4205506": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 26.9
+  },
+  "4205555": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 19.6
+  },
+  "4205605": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 31.4
+  },
+  "4205704": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 49.4
+  },
+  "4205803": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 22.6
+  },
+  "4205902": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 20.4
+  },
+  "4206009": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 25.2
+  },
+  "4206207": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 34.7
+  },
+  "4206108": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 16.5
+  },
+  "4206306": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 30.9
+  },
+  "4206405": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 33.2
+  },
+  "4206504": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 53.4
+  },
+  "4206603": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 19.6
+  },
+  "4206652": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 15.0
+  },
+  "4206702": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 15.2
+  },
+  "4206751": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 20.1
+  },
+  "4206801": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 20.4
+  },
+  "4206900": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 28.4
+  },
+  "4207106": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 13.7
+  },
+  "4207205": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 41.6
+  },
+  "4207304": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 46.7
+  },
+  "4207403": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 25.3
+  },
+  "4207502": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 9.9
+  },
+  "4207577": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 34.1
+  },
+  "4207601": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 32.3
+  },
+  "4207650": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 44.3
+  },
+  "4207684": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 29.9
+  },
+  "4207700": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 26.7
+  },
+  "4207759": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 61.9
+  },
+  "4207809": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 38.9
+  },
+  "4207858": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 56.6
+  },
+  "4207908": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 55.9
+  },
+  "4208104": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 40.1
+  },
+  "4208203": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 2.6
+  },
+  "4208302": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 21.7
+  },
+  "4208401": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 42.0
+  },
+  "4208450": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 0.9
+  },
+  "4208500": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 11.1
+  },
+  "4208005": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 34.5
+  },
+  "4207007": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 24.7
+  },
+  "4208609": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 21.4
+  },
+  "4208708": {
+   "atencao_mm": 79.0,
+   "alerta_mm": 174.3,
+   "estacao": "A897",
+   "dist_km": 30.0
+  },
+  "4208807": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 24.0
+  },
+  "4208906": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 48.7
+  },
+  "4208955": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 47.3
+  },
+  "4209003": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 3.8
+  },
+  "4209102": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 36.0
+  },
+  "4209151": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 37.8
+  },
+  "4209177": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 36.9
+  },
+  "4209201": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 9.4
+  },
+  "4209300": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 24.3
+  },
+  "4209409": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 13.3
+  },
+  "4209458": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 17.8
+  },
+  "4209508": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 24.6
+  },
+  "4209607": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 21.2
+  },
+  "4209706": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 28.2
+  },
+  "4209805": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 31.5
+  },
+  "4209854": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 36.0
+  },
+  "4209904": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 29.1
+  },
+  "4210001": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 27.9
+  },
+  "4210035": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 10.1
+  },
+  "4210050": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 36.5
+  },
+  "4210100": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 32.1
+  },
+  "4210209": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 27.8
+  },
+  "4210308": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 55.0
+  },
+  "4210407": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 8.7
+  },
+  "4210506": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 66.2
+  },
+  "4210555": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 27.1
+  },
+  "4210605": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 42.5
+  },
+  "4210704": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 22.9
+  },
+  "4210803": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 14.4
+  },
+  "4210852": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 27.6
+  },
+  "4210902": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 53.4
+  },
+  "4211009": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 33.2
+  },
+  "4211058": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 33.5
+  },
+  "4211108": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 34.0
+  },
+  "4211256": {
+   "atencao_mm": 70.1,
+   "alerta_mm": 104.2,
+   "estacao": "A829",
+   "dist_km": 31.0
+  },
+  "4211207": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 14.0
+  },
+  "4211306": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 13.6
+  },
+  "4211405": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 32.5
+  },
+  "4211454": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 23.2
+  },
+  "4211504": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 40.7
+  },
+  "4211603": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 28.8
+  },
+  "4211652": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 45.2
+  },
+  "4211702": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 20.0
+  },
+  "4211751": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 33.8
+  },
+  "4211801": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 17.7
+  },
+  "4211850": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 28.3
+  },
+  "4211876": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 20.4
+  },
+  "4211892": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 31.5
+  },
+  "4211900": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 19.6
+  },
+  "4212007": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 33.3
+  },
+  "4212056": {
+   "atencao_mm": 91.6,
+   "alerta_mm": 129.2,
+   "estacao": "A865",
+   "dist_km": 31.9
+  },
+  "4212106": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 41.7
+  },
+  "4212205": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 48.5
+  },
+  "4212239": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 42.0
+  },
+  "4212254": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 9.6
+  },
+  "4212270": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 50.1
+  },
+  "4212304": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 42.3
+  },
+  "4212403": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 11.9
+  },
+  "4212502": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 18.4
+  },
+  "4212601": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 37.5
+  },
+  "4212650": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 24.0
+  },
+  "4212700": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 14.5
+  },
+  "4212908": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 44.0
+  },
+  "4213005": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 34.5
+  },
+  "4213104": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 38.8
+  },
+  "4213153": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 23.3
+  },
+  "4213203": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 22.7
+  },
+  "4213302": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 33.1
+  },
+  "4213351": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 22.2
+  },
+  "4213401": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 47.1
+  },
+  "4213500": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 28.8
+  },
+  "4213609": {
+   "atencao_mm": 70.4,
+   "alerta_mm": 105.8,
+   "estacao": "A875",
+   "dist_km": 34.5
+  },
+  "4213708": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 35.5
+  },
+  "4213807": {
+   "atencao_mm": 79.0,
+   "alerta_mm": 174.3,
+   "estacao": "A897",
+   "dist_km": 21.4
+  },
+  "4213906": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 23.1
+  },
+  "4214003": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 40.1
+  },
+  "4214102": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 33.2
+  },
+  "4214151": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 16.4
+  },
+  "4214201": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 39.7
+  },
+  "4214300": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 4.6
+  },
+  "4214904": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 29.1
+  },
+  "4215000": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 21.9
+  },
+  "4215059": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 36.1
+  },
+  "4214409": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 12.6
+  },
+  "4214508": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 5.2
+  },
+  "4214607": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 35.1
+  },
+  "4214805": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 25.0
+  },
+  "4214706": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 34.4
+  },
+  "4215075": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 47.2
+  },
+  "4215109": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 8.6
+  },
+  "4215208": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 51.1
+  },
+  "4215307": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 13.8
+  },
+  "4215356": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 67.2
+  },
+  "4215406": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 33.1
+  },
+  "4215455": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 22.4
+  },
+  "4215505": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 29.9
+  },
+  "4215554": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 55.9
+  },
+  "4215604": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 32.1
+  },
+  "4215653": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 25.4
+  },
+  "4215679": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 33.3
+  },
+  "4215687": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 57.6
+  },
+  "4215695": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 42.0
+  },
+  "4215703": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 22.9
+  },
+  "4217303": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 45.2
+  },
+  "4217402": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 52.3
+  },
+  "4217501": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 24.3
+  },
+  "4217550": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 58.2
+  },
+  "4217600": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 21.5
+  },
+  "4217709": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 21.8
+  },
+  "4217758": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 53.1
+  },
+  "4215802": {
+   "atencao_mm": 68.8,
+   "alerta_mm": 110.3,
+   "estacao": "A862",
+   "dist_km": 23.1
+  },
+  "4215752": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 64.1
+  },
+  "4215901": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 32.2
+  },
+  "4216008": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 39.8
+  },
+  "4216057": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 25.2
+  },
+  "4216107": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 24.9
+  },
+  "4216206": {
+   "atencao_mm": 113.6,
+   "alerta_mm": 204.0,
+   "estacao": "A851",
+   "dist_km": 20.1
+  },
+  "4216503": {
+   "atencao_mm": 83.2,
+   "alerta_mm": 125.9,
+   "estacao": "A815",
+   "dist_km": 7.7
+  },
+  "4216602": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 4.5
+  },
+  "4216701": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 24.0
+  },
+  "4216800": {
+   "atencao_mm": 80.2,
+   "alerta_mm": 127.9,
+   "estacao": "A860",
+   "dist_km": 34.8
+  },
+  "4216305": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 38.8
+  },
+  "4216354": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 39.9
+  },
+  "4216255": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 37.5
+  },
+  "4216404": {
+   "atencao_mm": 87.8,
+   "alerta_mm": 149.4,
+   "estacao": "A808",
+   "dist_km": 18.3
+  },
+  "4216909": {
+   "atencao_mm": 76.4,
+   "alerta_mm": 129.3,
+   "estacao": "A876",
+   "dist_km": 51.2
+  },
+  "4217006": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 24.6
+  },
+  "4217105": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 49.8
+  },
+  "4217154": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 59.4
+  },
+  "4217204": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 50.5
+  },
+  "4217253": {
+   "atencao_mm": 98.4,
+   "alerta_mm": 163.7,
+   "estacao": "A806",
+   "dist_km": 21.2
+  },
+  "4217808": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 16.5
+  },
+  "4217907": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 27.8
+  },
+  "4217956": {
+   "atencao_mm": 109.8,
+   "alerta_mm": 170.8,
+   "estacao": "A848",
+   "dist_km": 64.5
+  },
+  "4218004": {
+   "atencao_mm": 76.2,
+   "alerta_mm": 155.9,
+   "estacao": "A868",
+   "dist_km": 34.1
+  },
+  "4218103": {
+   "atencao_mm": 70.1,
+   "alerta_mm": 104.2,
+   "estacao": "A829",
+   "dist_km": 19.6
+  },
+  "4218202": {
+   "atencao_mm": 102.9,
+   "alerta_mm": 142.8,
+   "estacao": "A817",
+   "dist_km": 11.7
+  },
+  "4218251": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 38.5
+  },
+  "4218350": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 17.6
+  },
+  "4218509": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 25.2
+  },
+  "4218400": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 16.1
+  },
+  "4218608": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 20.0
+  },
+  "4218301": {
+   "atencao_mm": 64.1,
+   "alerta_mm": 126.4,
+   "estacao": "A874",
+   "dist_km": 38.9
+  },
+  "4218707": {
+   "atencao_mm": 72.0,
+   "alerta_mm": 101.2,
+   "estacao": "A866",
+   "dist_km": 25.6
+  },
+  "4218756": {
+   "atencao_mm": 89.4,
+   "alerta_mm": 145.3,
+   "estacao": "A854",
+   "dist_km": 50.1
+  },
+  "4218806": {
+   "atencao_mm": 79.7,
+   "alerta_mm": 160.4,
+   "estacao": "A867",
+   "dist_km": 20.6
+  },
+  "4218855": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 39.5
+  },
+  "4218905": {
+   "atencao_mm": 125.0,
+   "alerta_mm": 207.9,
+   "estacao": "A845",
+   "dist_km": 13.7
+  },
+  "4218954": {
+   "atencao_mm": 83.2,
+   "alerta_mm": 125.9,
+   "estacao": "A815",
+   "dist_km": 28.1
+  },
+  "4219002": {
+   "atencao_mm": 90.4,
+   "alerta_mm": 148.2,
+   "estacao": "A814",
+   "dist_km": 4.5
+  },
+  "4219150": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 27.4
+  },
+  "4219176": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 31.8
+  },
+  "4219101": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 32.0
+  },
+  "4219200": {
+   "atencao_mm": 76.8,
+   "alerta_mm": 129.4,
+   "estacao": "A863",
+   "dist_km": 29.7
+  },
+  "4219309": {
+   "atencao_mm": 85.7,
+   "alerta_mm": 147.7,
+   "estacao": "A859",
+   "dist_km": 25.2
+  },
+  "4219358": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 32.0
+  },
+  "4219408": {
+   "atencao_mm": 85.1,
+   "alerta_mm": 136.8,
+   "estacao": "A861",
+   "dist_km": 30.3
+  },
+  "4219507": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 7.8
+  },
+  "4219606": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 11.7
+  },
+  "4219705": {
+   "atencao_mm": 87.6,
+   "alerta_mm": 146.0,
+   "estacao": "A858",
+   "dist_km": 13.7
+  },
+  "4219853": {
+   "atencao_mm": 83.7,
+   "alerta_mm": 148.6,
+   "estacao": "A898",
+   "dist_km": 33.2
+  },
+  "4200408": {
+   "atencao_mm": 108.6,
+   "alerta_mm": 164.3,
+   "estacao": "A841",
+   "dist_km": 45.1
+  },
+  "4200556": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 33.6
+  },
+  "4200606": {
+   "atencao_mm": 92.2,
+   "alerta_mm": 142.2,
+   "estacao": "A870",
+   "dist_km": 11.9
+  },
+  "4200507": {
+   "atencao_mm": 101.0,
+   "alerta_mm": 147.6,
+   "estacao": "A895",
+   "dist_km": 31.8
+  }
+ }
+}

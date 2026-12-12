@@ -1,0 +1,4 @@
+# Dependências do código que roda na Lambda (prever.py, seguir.py).
+# Só biblioteca padrão do Python; o boto3 já vem no ambiente da Lambda.
+# Para rodar no seu computador com S3/DynamoDB, instale o boto3:
+boto3>=1.34

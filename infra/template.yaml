@@ -1,0 +1,176 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Observatório de Desastres - previsão de risco em 48 h por município (MVP)
+
+Parameters:
+  Ufs:
+    Type: String
+    Default: PR,SC,RS
+    Description: Estados cobertos (ou "todas")
+  PluviagroSegredo:
+    Type: String
+    Default: observatorio/pluviagro
+    Description: Nome do segredo no Secrets Manager com a chave da pluvIAgro (sem o segredo, usa só o Open-Meteo)
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 512
+    Timeout: 30
+
+Resources:
+  # Dados: raw/, processed/ e o risco.json que o app lê (privado, servido pelo CloudFront)
+  DadosBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration: { Status: Enabled }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # Quem segue cada cidade (chave: cod_ibge, ordenação: token de push)
+  SeguidoresTabela:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: cod_ibge, AttributeType: S }
+        - { AttributeName: token, AttributeType: S }
+      KeySchema:
+        - { AttributeName: cod_ibge, KeyType: HASH }
+        - { AttributeName: token, KeyType: RANGE }
+
+  # Cadastro dos usuários: nome, telefone, pin e o último risco calculado no pin
+  UsuariosTabela:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: usuario_id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: usuario_id, KeyType: HASH }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+      SSESpecification: { SSEEnabled: true }
+
+  # A cada 6 h: baixa a previsão, calcula o risco, grava o risco.json e manda push
+  PreverFuncao:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: prever.handler
+      Timeout: 300
+      Environment:
+        Variables:
+          BUCKET: !Ref DadosBucket
+          TABELA_SEGUIDORES: !Ref SeguidoresTabela
+          TABELA_USUARIOS: !Ref UsuariosTabela
+          PLUVIAGRO_SECRET_ID: !Ref PluviagroSegredo
+          UFS: !Ref Ufs
+      Policies:
+        - S3CrudPolicy: { BucketName: !Ref DadosBucket }
+        - DynamoDBReadPolicy: { TableName: !Ref SeguidoresTabela }
+        - DynamoDBCrudPolicy: { TableName: !Ref UsuariosTabela }
+        - Statement:
+            - Effect: Allow
+              Action: secretsmanager:GetSecretValue
+              Resource: !Sub "arn:aws:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:${PluviagroSegredo}-*"
+      Events:
+        ACada6Horas:
+          Type: Schedule
+          Properties:
+            Schedule: rate(6 hours)
+
+  # API para o app seguir ou deixar de seguir uma cidade
+  SeguirFuncao:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: seguir.handler
+      Environment:
+        Variables:
+          TABELA_SEGUIDORES: !Ref SeguidoresTabela
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref SeguidoresTabela }
+      Events:
+        Seguir:
+          Type: HttpApi
+          Properties: { Path: /seguir, Method: POST }
+        DeixarDeSeguir:
+          Type: HttpApi
+          Properties: { Path: /seguir, Method: DELETE }
+
+  # API de cadastro (criar, ler, editar e apagar o próprio cadastro)
+  UsuariosFuncao:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: usuarios.handler
+      Environment:
+        Variables:
+          TABELA_USUARIOS: !Ref UsuariosTabela
+          UFS: !Ref Ufs
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref UsuariosTabela }
+      Events:
+        Criar:
+          Type: HttpApi
+          Properties: { Path: /usuarios, Method: POST }
+        Ler:
+          Type: HttpApi
+          Properties: { Path: "/usuarios/{id}", Method: GET }
+        Editar:
+          Type: HttpApi
+          Properties: { Path: "/usuarios/{id}", Method: PUT }
+        Apagar:
+          Type: HttpApi
+          Properties: { Path: "/usuarios/{id}", Method: DELETE }
+
+  # CloudFront entrega o risco.json com HTTPS sem abrir o bucket ao público
+  OAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Distribuicao:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Origins:
+          - Id: dados
+            DomainName: !GetAtt DadosBucket.RegionalDomainName
+            S3OriginConfig: { OriginAccessIdentity: "" }
+            OriginAccessControlId: !GetAtt OAC.Id
+        DefaultCacheBehavior:
+          TargetOriginId: dados
+          ViewerProtocolPolicy: redirect-to-https
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # Managed-CachingOptimized
+
+  DadosBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DadosBucket
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub "${DadosBucket.Arn}/risco.json"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribuicao}"
+
+Outputs:
+  RiscoUrl:
+    Description: Endereço do risco.json que o app lê
+    Value: !Sub "https://${Distribuicao.DomainName}/risco.json"
+  ApiUrl:
+    Description: Endereço base da API (rotas /seguir e /usuarios)
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
