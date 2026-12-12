@@ -6,41 +6,31 @@ import { NivelCores, Painel } from '@/constants/theme';
 import { useAvisos } from '@/context/avisos-context';
 import { useRisco } from '@/context/risco-context';
 
-/** Botão de demonstração: alerta simulado para o local da pessoa, notificação em 5 s. */
+const SEGUNDOS = 5;
+
+/** Botão de demonstração: alerta simulado do local, na hora, para quem segue a cidade com o app aberto. */
 export function TestarAviso() {
   const { ativos, ativar, testarAviso } = useAvisos();
   const [estado, setEstado] = useState<{ tipo: 'ok' | 'erro' | 'enviando'; texto: string } | null>(null);
-  const SEGUNDOS = 5;
 
   async function testar() {
     const permitido = ativos || (await ativar());
     setEstado({ tipo: 'enviando', texto: 'Gerando o aviso…' });
-    const cidade = await testarAviso(SEGUNDOS);
-    setEstado(
-      cidade
-        ? {
-            tipo: 'ok',
-            texto:
-              Platform.OS === 'web'
-                ? `Aviso de teste para ${cidade} gerado. Ele abre em ${SEGUNDOS} segundos.`
-                : `Aviso de teste para ${cidade} gerado. A notificação chega em ${SEGUNDOS} segundos: bloqueie a tela ou saia do app para ver chegar.`,
-          }
-        : { tipo: 'erro', texto: 'Não deu para gerar o aviso agora. Confira a internet e se o local está cadastrado.' },
-    );
-    if (cidade && !permitido) {
-      setEstado({
-        tipo: 'erro',
-        texto: `Aviso de teste para ${cidade} gerado, mas as notificações estão bloqueadas: só o pop-up vai aparecer.`,
-      });
+    const resultado = await testarAviso(SEGUNDOS);
+    if (!resultado) {
+      setEstado({ tipo: 'erro', texto: 'Não deu para gerar o aviso agora. Confira a internet e se o local está cadastrado.' });
+      return;
     }
+    setEstado(textoDoTeste(resultado.nome, resultado.enviado, permitido));
   }
 
   return (
     <Cartao style={styles.cartao}>
       <TituloSecao>Demonstração</TituloSecao>
       <Text style={styles.texto}>
-        Gera um alerta simulado para o seu local, com o mesmo texto e as mesmas orientações de um aviso real, e mostra a
-        notificação chegando.
+        Gera um alerta da cidade do seu endereço e abre na hora nos outros aparelhos cadastrados que seguem essa cidade,
+        ou uma cidade que você também segue, desde que o app esteja aberto. No seu aparelho, a notificação chega em{' '}
+        {SEGUNDOS} segundos.
       </Text>
       <Botao titulo="Testar aviso no meu local" icone="🧪" variante="secundario" onPress={testar} />
       {estado ? (
@@ -56,6 +46,23 @@ export function TestarAviso() {
       ) : null}
     </Cartao>
   );
+}
+
+function textoDoTeste(nome: string, enviado: boolean, permitido: boolean): { tipo: 'ok' | 'erro'; texto: string } {
+  const alcance = enviado
+    ? ` Os outros aparelhos que seguem ${nome}, ou uma cidade que esta conta também segue, recebem agora se o app estiver aberto.`
+    : ' Não deu para enviar para os outros aparelhos agora.';
+  if (!permitido) {
+    return {
+      tipo: 'erro',
+      texto: `Aviso de teste para ${nome} gerado, mas as notificações estão bloqueadas: só o pop-up vai aparecer.${alcance}`,
+    };
+  }
+  const local =
+    Platform.OS === 'web'
+      ? `Ele abre neste aparelho em ${SEGUNDOS} segundos.`
+      : `A notificação chega neste aparelho em ${SEGUNDOS} segundos.`;
+  return { tipo: enviado ? 'ok' : 'erro', texto: `Aviso de teste para ${nome} gerado. ${local}${alcance}` };
 }
 
 const fmt = (iso?: string) =>

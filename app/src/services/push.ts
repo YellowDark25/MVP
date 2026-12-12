@@ -1,7 +1,12 @@
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
-import { AndroidImportance } from 'expo-notifications';
+import {
+  AndroidAudioContentType,
+  AndroidAudioUsage,
+  AndroidImportance,
+  AndroidNotificationVisibility,
+} from 'expo-notifications';
 import { Platform } from 'react-native';
 
 /**
@@ -20,11 +25,27 @@ if (Platform.OS !== 'web')
     }),
   });
 
+const CANAL_ALERTAS = 'alertas-alarme';
+
 async function prepararCanal() {
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('alertas', {
-      name: 'Alertas de risco',
-      importance: AndroidImportance.HIGH,
+    // Canal novo (o Android não deixa mudar som/importância de um canal já criado).
+    // Som no fluxo de ALARME: toca no volume de alarme, mesmo com o celular no silencioso.
+    // bypassDnd: fura o "Não perturbe" se a pessoa permitir nas configurações do app.
+    await Notifications.setNotificationChannelAsync(CANAL_ALERTAS, {
+      name: 'Alertas de risco (tocam no silencioso)',
+      description: 'Avisos de chuva extrema. Tocam como alarme, mesmo com o celular no silencioso.',
+      importance: AndroidImportance.MAX,
+      bypassDnd: true,
+      lockscreenVisibility: AndroidNotificationVisibility.PUBLIC,
+      sound: 'default',
+      audioAttributes: {
+        usage: AndroidAudioUsage.ALARM,
+        contentType: AndroidAudioContentType.SONIFICATION,
+        flags: { enforceAudibility: true, requestHardwareAudioVideoSynchronization: false },
+      },
+      enableVibrate: true,
+      vibrationPattern: [0, 600, 350, 600, 350, 600],
     });
   }
 }
@@ -75,7 +96,7 @@ export async function notificarLocal(titulo: string, corpo: string) {
   if (!(await pedirPermissao())) return;
   await Notifications.scheduleNotificationAsync({
     content: { title: titulo, body: corpo, sound: 'default' },
-    trigger: null,
+    trigger: Platform.OS === 'android' ? { channelId: CANAL_ALERTAS } : null,
   });
 }
 
@@ -97,11 +118,19 @@ export async function notificarEm(titulo: string, corpo: string, segundos: numbe
   }
   if (!(await pedirPermissao())) return;
   await Notifications.scheduleNotificationAsync({
-    content: { title: titulo, body: corpo, sound: 'default', data: dados },
+    content: {
+      title: titulo,
+      body: corpo,
+      sound: 'default',
+      data: dados,
+      priority: Notifications.AndroidNotificationPriority.MAX,
+      // iOS: fura os modos de Foco (precisa do recurso Time Sensitive no build; no Expo Go é ignorado).
+      interruptionLevel: 'timeSensitive',
+    },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: segundos,
-      channelId: 'alertas',
+      channelId: CANAL_ALERTAS,
     },
   });
 }

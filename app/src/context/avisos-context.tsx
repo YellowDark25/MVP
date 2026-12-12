@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { AvisoModal } from '@/components/aviso-modal';
 import { useRisco } from '@/context/risco-context';
@@ -15,7 +15,8 @@ import {
   salvarAvisosAtivos,
   type Aviso,
 } from '@/services/avisos';
-import { notificarEm, ouvirNotificacoes, pedirPermissao, temPermissao } from '@/services/push';
+import { notificarEm, notificarLocal, ouvirNotificacoes, pedirPermissao, temPermissao } from '@/services/push';
+import { cidadeEmComum, enviarSimulacao, garantirEscuta, ouvirSimulacao } from '@/services/simulacao';
 import { municipioMaisProximo } from '@/services/usuario';
 
 type Estado = {
@@ -28,10 +29,10 @@ type Estado = {
   /** Busca e abre o aviso de uma cidade (ex.: demonstração). */
   abrirCidade: (codIbge: number) => Promise<boolean>;
   /**
-   * Demonstração: gera um alerta simulado para o local da pessoa e manda a notificação em
-   * `segundos` (dá tempo de bloquear a tela). Devolve o nome da cidade, ou null se não deu.
+   * Demonstração: gera um alerta simulado do local da pessoa, avisa na hora quem segue
+   * essa cidade com o app aberto, e manda a notificação local em `segundos`.
    */
-  testarAviso: (segundos?: number) => Promise<string | null>;
+  testarAviso: (segundos?: number) => Promise<{ nome: string; enviado: boolean } | null>;
 };
 
 const AvisosContext = createContext<Estado | null>(null);
@@ -42,6 +43,7 @@ const PESO = { alerta: 0, atencao: 1 } as const;
  * busca o aviso (texto do Gemini + orientações fixas), guarda, mostra o pop-up no app e dispara a
  * notificação do sistema (celular ou navegador), uma vez por dia, cidade e nível.
  * Com o app fechado o aviso depende do push (development build), ainda não configurado.
+ * A simulação do botão de teste também sai na hora para quem segue a cidade e está com o app aberto.
  */
 export function AvisosProvider({ children }: { children: ReactNode }) {
   const { doc, seguidas, origem } = useRisco();
@@ -51,9 +53,32 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
   const [fila, setFila] = useState<Aviso[]>([]);
   const processando = useRef(false);
   const avisosRef = useRef<Aviso[]>([]);
+  const seguidasRef = useRef(seguidas);
+  const usuarioRef = useRef(usuario);
   useEffect(() => {
     avisosRef.current = avisos;
   }, [avisos]);
+  seguidasRef.current = seguidas;
+  usuarioRef.current = usuario;
+
+  // Simulação ao vivo: app aberto (pode estar em segundo plano), cadastrado e com cidade em comum.
+  useEffect(() => {
+    if (!usuario) return;
+    let vivo = true;
+    const parar = ouvirSimulacao((aviso, cidades) => {
+      if (!vivo || !usuarioRef.current) return;
+      if (!cidadeEmComum(aviso, cidades, seguidasRef.current)) return;
+      void apresentarSimulacao(aviso, () => vivo, setAvisos, setFila, avisosRef);
+    });
+    const aoVoltar = AppState.addEventListener('change', (estado) => {
+      if (estado === 'active') garantirEscuta();
+    });
+    return () => {
+      vivo = false;
+      parar();
+      aoVoltar.remove();
+    };
+  }, [usuario]);
 
   // Notificação do app: ao chegar com o app aberto, ou ao ser tocada, abre o aviso correspondente.
   useEffect(() => {
@@ -157,6 +182,7 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
       const completo: Aviso = { ...aviso, recebido_em: new Date().toISOString(), motivo: 'local', simulado: true };
       setAvisos(await guardarAviso(completo));
       avisosRef.current = [completo, ...avisosRef.current];
+      const enviado = await enviarSimulacao(completo, seguidasRef.current);
       await notificarEm(completo.titulo, completo.mensagem, segundos, { aviso: chaveDe(completo) }).catch(
         () => undefined,
       );
@@ -165,7 +191,7 @@ export function AvisosProvider({ children }: { children: ReactNode }) {
       if (Platform.OS === 'web' || !(await temPermissao())) {
         setTimeout(() => setFila((atual) => [completo, ...atual]), segundos * 1000);
       }
-      return completo.nome;
+      return { nome: completo.nome, enviado };
     },
     [alvos],
   );
@@ -192,4 +218,26 @@ export function useAvisos(): Estado {
 /** Identifica um aviso recebido (cidade, nível e horário). */
 function chaveDe(a: Aviso): string {
   return `${a.cod_ibge}|${a.nivel}|${a.recebido_em ?? ''}`;
+}
+
+/** Abre o alarme da simulação que chegou de outro aparelho. */
+async function apresentarSimulacao(
+  aviso: Aviso,
+  continua: () => boolean,
+  setAvisos: (avisos: Aviso[]) => void,
+  setFila: (atualizar: (atual: Aviso[]) => Aviso[]) => void,
+  avisosRef: { current: Aviso[] },
+) {
+  const completo: Aviso = { ...aviso, recebido_em: new Date().toISOString(), motivo: 'seguida', simulado: true };
+  try {
+    const lista = await guardarAviso(completo);
+    if (!continua()) return;
+    setAvisos(lista);
+    avisosRef.current = lista;
+  } catch {
+    // O alarme abre mesmo se a lista local não gravar.
+  }
+  if (!continua()) return;
+  setFila((atual) => [completo, ...atual]);
+  await notificarLocal(completo.titulo, completo.mensagem).catch(() => undefined);
 }
