@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { AtivarAvisos, TestarAviso } from '@/components/ativar-avisos';
+import { Relatar } from '@/components/relatar';
 import {
   BarraChuva,
   Botao,
@@ -59,7 +60,8 @@ export default function MeuLocalScreen() {
 
   // Sem risco no ponto ainda: usa o município mais próximo do risco.json como estimativa
   const estimativa = !riscoPin && doc ? municipioMaisProximo(usuario.lat, usuario.lon, doc.municipios).municipio : null;
-  const mun = riscoPin?.municipio ?? usuario.municipio ?? (estimativa ? { nome: estimativa.nome, uf: estimativa.uf } : null);
+  const mun =
+    riscoPin?.municipio ?? usuario.municipio ?? (estimativa ? { nome: estimativa.nome, uf: estimativa.uf } : null);
   const dados = riscoPin ?? estimativa;
   const nivel = dados?.nivel ?? null;
 
@@ -87,7 +89,11 @@ export default function MeuLocalScreen() {
   return (
     <ScrollView
       style={styles.tela}
-      contentContainerStyle={[larguraConteudo, styles.conteudo, { paddingTop: margens.topo, paddingBottom: margens.base }]}
+      contentContainerStyle={[
+        larguraConteudo,
+        styles.conteudo,
+        { paddingTop: margens.topo, paddingBottom: margens.base },
+      ]}
     >
       <Cabecalho
         titulo={`Olá, ${usuario.nome.split(' ')[0]}`}
@@ -109,7 +115,12 @@ export default function MeuLocalScreen() {
           </View>
           <NivelPill nivel={nivel} grande />
           <Text style={styles.explicacao}>{explicacaoNivel(nivel)}</Text>
-          <NumerosChuva obs={dados?.chuva_obs_mm} prev={dados?.chuva_prev_48h_mm} total={dados?.chuva_total_mm} nivel={nivel} />
+          <NumerosChuva
+            obs={dados?.chuva_obs_mm}
+            prev={dados?.chuva_prev_48h_mm}
+            total={dados?.chuva_total_mm}
+            nivel={nivel}
+          />
           <BarraChuva
             total={dados?.chuva_total_mm}
             atencao={dados?.limiar_atencao_mm}
@@ -118,6 +129,15 @@ export default function MeuLocalScreen() {
           />
           <Text style={styles.fonte}>{fonte}</Text>
         </Cartao>
+
+        <Relatar
+          local={{
+            lat: usuario.lat,
+            lon: usuario.lon,
+            cod_ibge: Number(usuario.municipio?.cod_ibge) || estimativa?.cod_ibge || null,
+            nome: mun?.nome,
+          }}
+        />
 
         <Cartao style={{ gap: 4 }}>
           <TituloSecao>Seus dados</TituloSecao>
@@ -136,14 +156,20 @@ export default function MeuLocalScreen() {
           </View>
         </Cartao>
 
-        <Botao titulo="Editar cadastro ou mudar o local" variante="secundario" onPress={() => router.push('/cadastro')} />
+        <Botao
+          titulo="Editar cadastro ou mudar o local"
+          variante="secundario"
+          onPress={() => router.push('/cadastro')}
+        />
         <Botao
           titulo={confirmarApagar ? 'Toque de novo para apagar tudo' : 'Apagar meus dados'}
           variante={confirmarApagar ? 'perigoCheio' : 'perigo'}
           onPress={apagarDados}
         />
         {confirmarApagar ? (
-          <Text style={styles.aviso}>Isso apaga seu cadastro, o local marcado e as cidades seguidas. Não dá para desfazer.</Text>
+          <Text style={styles.aviso}>
+            Isso apaga seu cadastro, o local marcado e as cidades seguidas. Não dá para desfazer.
+          </Text>
         ) : null}
         {erro ? <Text style={[styles.aviso, { color: '#f87171' }]}>{erro}</Text> : null}
       </View>

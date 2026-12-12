@@ -3,11 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  ALTURA_BARRA_EXPANDIDA,
-  ALTURA_BARRA_RECOLHIDA,
-  MapaHeader,
-} from '@/components/mapa-header';
+import { ALTURA_BARRA_EXPANDIDA, ALTURA_BARRA_RECOLHIDA, MapaHeader } from '@/components/mapa-header';
 import { MapaRisco } from '@/components/mapa-risco';
 import { ThemedView } from '@/components/themed-view';
 import { TopoAbasWeb } from '@/constants/theme';
@@ -15,6 +11,7 @@ import { useRisco } from '@/context/risco-context';
 import { useUsuario } from '@/context/usuario-context';
 import { useClimaAoVivo } from '@/hooks/use-clima-ao-vivo';
 import { useClimaLocalidade } from '@/hooks/use-clima-localidade';
+import { useRelatos } from '@/hooks/use-relatos';
 import { INTERVALO_CLIMA_MS } from '@/services/clima';
 import { dataSimulacao, normalizar, type Municipio, type Origem, type RiscoDoc } from '@/services/risco';
 
@@ -26,6 +23,7 @@ export default function MapaScreen() {
   const { usuario, carregado } = useUsuario();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const relatos = useRelatos();
   const [busca, setBusca] = useState('');
   const [foco, setFoco] = useState<Municipio | null>(null);
   const [headerRecolhido, setHeaderRecolhido] = useState(true);
@@ -33,13 +31,19 @@ export default function MapaScreen() {
   const aoVisiveisChange = useCallback((lista: Municipio[]) => setMunicipiosVisiveis(lista), []);
   const aoRecolhidoChange = useCallback((recolhido: boolean) => setHeaderRecolhido(recolhido), []);
   const alturaHeader = headerRecolhido ? ALTURA_BARRA_RECOLHIDA : ALTURA_BARRA_EXPANDIDA;
-  const { municipiosComClima, climaPorCodigo, carregando: climaCarregando, erro: erroClima, recarregar: recarregarClima } =
-    useClimaAoVivo(doc?.municipios ?? [], municipiosVisiveis);
+  const {
+    municipiosComClima,
+    climaPorCodigo,
+    carregando: climaCarregando,
+    erro: erroClima,
+    recarregar: recarregarClima,
+  } = useClimaAoVivo(doc?.municipios ?? [], municipiosVisiveis);
 
-  const { clima: climaLocal, carregando: climaLocalCarregando, recarregar: recarregarClimaLocal } = useClimaLocalidade(
-    usuario?.lat ?? null,
-    usuario?.lon ?? null,
-  );
+  const {
+    clima: climaLocal,
+    carregando: climaLocalCarregando,
+    recarregar: recarregarClimaLocal,
+  } = useClimaLocalidade(usuario?.lat ?? null, usuario?.lon ?? null);
 
   const resultados = useMemo(() => filtrarCidades(municipiosComClima, busca), [municipiosComClima, busca]);
   const focoVivo = useMemo(
@@ -87,6 +91,7 @@ export default function MapaScreen() {
         }
         onAbrir={abrir}
         onMunicipiosVisiveisChange={aoVisiveisChange}
+        relatos={relatos}
       />
 
       <View style={[styles.barra, { marginTop: insets.top + TopoAbasWeb + 8 }]}>
@@ -134,8 +139,8 @@ function textoOrigem(doc: RiscoDoc, origem: Origem, climaCarregando: boolean, er
       : dataSimulacao(doc)
         ? `Simulação de ${dataSimulacao(doc)}`
         : origem === 'cache'
-        ? 'Sem conexão · última cópia salva'
-        : `Risco ${new Date(doc.atualizado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`;
+          ? 'Sem conexão · última cópia salva'
+          : `Risco ${new Date(doc.atualizado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`;
   if (climaCarregando) return `${base} · clima ao vivo…`;
   if (erroClima) return `${base} · clima indisponível`;
   const min = Math.round(INTERVALO_CLIMA_MS / 60_000);

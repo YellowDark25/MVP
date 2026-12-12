@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import MapView, { Polyline, UrlTile, type LatLng, type MapPressEvent } from 'react-native-maps';
+import MapView, { Marker, Polyline, UrlTile, type LatLng, type MapPressEvent } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NivelBadge } from '@/components/nivel-badge';
@@ -10,6 +10,7 @@ import { useRadarChuva } from '@/hooks/use-radar-chuva';
 import { type ClimaPonto } from '@/services/clima';
 import { buscarCondicaoPonto, textoProximas6h, type CondicaoPonto } from '@/services/condicao-ponto';
 import { OPACIDADE_RADAR, RADAR_ZOOM_NATIVO_MAX } from '@/services/radar-chuva';
+import { infoTipo, tempoDesde, textoRelato, type Relato } from '@/services/relatos';
 import { type Municipio } from '@/services/risco';
 
 // Região inicial: o Brasil inteiro.
@@ -34,13 +35,15 @@ type Props = {
   foco?: { cod: number; lat: number; lon: number; zoom?: number } | null;
   climaPorCodigo?: ReadonlyMap<number, ClimaPonto>;
   onMunicipiosVisiveisChange?: (municipios: Municipio[]) => void;
+  /** Relatos da população (últimas 24 h). */
+  relatos?: Relato[];
 };
 
 let indiceCache: IndiceMunicipios | null = null;
 let linhasEstadosCache: LatLng[][] | null = null;
 
 /** Mapa nativo (Android/iOS). Na web o arquivo mapa-risco.web.tsx é usado no lugar deste. */
-export function MapaRisco({ municipios, onAbrir, foco }: Props) {
+export function MapaRisco({ municipios, onAbrir, foco, relatos }: Props) {
   const [selecionado, setSelecionado] = useState<Municipio | null>(null);
   const [condicao, setCondicao] = useState<CondicaoPonto | 'carregando' | 'erro' | null>(null);
   const toqueRef = useRef(0);
@@ -111,6 +114,25 @@ export function MapaRisco({ municipios, onAbrir, foco }: Props) {
         ))}
         {/* Nomes de cidades e fronteiras por cima do satélite e do radar, como na versão web. */}
         <UrlTile urlTemplate={URL_NOMES} maximumZ={19} zIndex={5} tileSize={256} />
+        {/* Relatos da população: toque mostra o tipo e há quanto tempo. */}
+        {(relatos ?? []).map((r) => {
+          const t = infoTipo(r.tipo);
+          return (
+            <Marker
+              key={r.id}
+              coordinate={{ latitude: r.lat, longitude: r.lon }}
+              title={textoRelato(r)}
+              description={`Relato da população · ${tempoDesde(r.criado_em)}`}
+              tracksViewChanges={false}
+              anchor={{ x: 0.5, y: 0.5 }}
+              zIndex={10}
+            >
+              <View style={[styles.relato, { backgroundColor: t.cor }]}>
+                <Text style={styles.relatoEmoji}>{t.emoji}</Text>
+              </View>
+            </Marker>
+          );
+        })}
       </MapView>
       <SeloRadar radar={radar} lado="direita" style={{ bottom: baseSelo }} />
       {selecionado ? (
@@ -126,7 +148,9 @@ export function MapaRisco({ municipios, onAbrir, foco }: Props) {
           <View style={styles.cartaoLinha}>
             <NivelBadge nivel={selecionado.nivel} />
             <Text style={styles.cartaoTexto}>
-              {selecionado.chuva_total_mm == null ? 'sem medição' : `${Math.round(selecionado.chuva_total_mm)} mm em 5 dias`}
+              {selecionado.chuva_total_mm == null
+                ? 'sem medição'
+                : `${Math.round(selecionado.chuva_total_mm)} mm em 5 dias`}
             </Text>
           </View>
           <View style={styles.agora}>
@@ -227,6 +251,16 @@ function lerLinhasEstados(): LatLng[][] {
 }
 
 const styles = StyleSheet.create({
+  relato: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  relatoEmoji: { fontSize: 14, lineHeight: 18 },
   cartao: {
     position: 'absolute',
     left: 12,

@@ -17,6 +17,7 @@ import {
   URL_NUVENS,
 } from '@/services/nuvens-satelite';
 import { ATRIBUICAO_RADAR, OPACIDADE_RADAR, RADAR_ZOOM_NATIVO_MAX } from '@/services/radar-chuva';
+import { infoTipo, tempoDesde, textoRelato, type Relato } from '@/services/relatos';
 import { textoNivel, type Municipio, type Nivel } from '@/services/risco';
 import 'leaflet/dist/leaflet.css';
 
@@ -40,6 +41,8 @@ type Props = {
   foco?: FocoMapa;
   climaPorCodigo?: ReadonlyMap<number, ClimaPonto>;
   onMunicipiosVisiveisChange?: (municipios: Municipio[]) => void;
+  /** Relatos da população (últimas 24 h). */
+  relatos?: Relato[];
 };
 
 let contornosCache: Contornos | null = null;
@@ -57,6 +60,7 @@ export function MapaRisco({
   foco = null,
   climaPorCodigo,
   onMunicipiosVisiveisChange,
+  relatos,
 }: Props) {
   const hostRef = useRef<HTMLElement | null>(null);
   const mapaRef = useRef<MapaLeaflet | null>(null);
@@ -171,6 +175,31 @@ export function MapaRisco({
     };
   }, [urlRadar, urlsRadar, tocando, pronto]);
 
+  // Relatos da população: um ícone por relato, com o tipo e há quanto tempo foi enviado.
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!pronto || !mapa || !relatos?.length) return;
+    const grupo = L.layerGroup();
+    for (const r of relatos) {
+      const t = infoTipo(r.tipo);
+      const icone = L.divIcon({
+        className: 'relato-pin',
+        html: `<div style="width:28px;height:28px;border-radius:14px;background:${t.cor};border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1">${t.emoji}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      });
+      L.marker([r.lat, r.lon], { icon: icone, pane: 'relatos', keyboard: false })
+        .bindPopup(
+          `<b>${textoRelato(r)}</b><br><span style="color:#64748b">Relato da população · ${tempoDesde(r.criado_em)}</span>`,
+        )
+        .addTo(grupo);
+    }
+    grupo.addTo(mapa);
+    return () => {
+      mapa.removeLayer(grupo);
+    };
+  }, [pronto, relatos]);
+
   // Nuvens de tempestade por satélite (GOES): cobre onde o radar não alcança.
   useEffect(() => {
     const mapa = mapaRef.current;
@@ -280,6 +309,10 @@ function montarMapa(host: HTMLElement): MapaLeaflet {
     nomes.style.pointerEvents = 'none';
   }
   L.tileLayer(URL_NOMES, { pane: 'nomes', maxZoom: 19 }).addTo(mapa);
+  mapa.createPane('relatos');
+  const relatos = mapa.getPane('relatos');
+  // Acima dos nomes e do radar, abaixo dos popups.
+  if (relatos) relatos.style.zIndex = '640';
   garantirEstiloRadar();
   requestAnimationFrame(() => mapa.invalidateSize());
   return mapa;
@@ -319,9 +352,7 @@ function montarColecao(porCodigo: Map<string, Municipio>, contornos: Contornos) 
     properties: { cod, nivel: porCodigo.get(cod)?.nivel ?? null },
     geometry: { type: 'MultiPolygon' as const, coordinates: poligonos },
   }));
-  features.sort(
-    (a, b) => (ORDEM_NIVEL[a.properties.nivel ?? ''] ?? 0) - (ORDEM_NIVEL[b.properties.nivel ?? ''] ?? 0),
-  );
+  features.sort((a, b) => (ORDEM_NIVEL[a.properties.nivel ?? ''] ?? 0) - (ORDEM_NIVEL[b.properties.nivel ?? ''] ?? 0));
   return { type: 'FeatureCollection' as const, features };
 }
 
