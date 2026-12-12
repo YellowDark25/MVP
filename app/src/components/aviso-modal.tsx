@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AlarmeAviso } from '@/components/aviso-alarme';
 import { corDoNivel } from '@/components/nivel-badge';
 import { BarraChuva, comAlfa, NivelPill, NumerosChuva } from '@/components/ui';
 import { Painel } from '@/constants/theme';
@@ -9,16 +11,40 @@ import type { Aviso } from '@/services/avisos';
 
 /** Pop-up do aviso: situação, chance histórica, riscos, como se preparar, se não der para sair e ajuda. */
 export function AvisoModal({ aviso, onFechar }: { aviso: Aviso | null; onFechar: () => void }) {
+  if (!aviso) return null;
+  return <AvisoTela key={`${aviso.cod_ibge}|${aviso.recebido_em ?? ''}`} aviso={aviso} onFechar={onFechar} />;
+}
+
+/** Aviso que acabou de chegar (últimos 10 min) começa pela tela de alarme; um aberto da lista vai direto ao texto. */
+function chegouAgora(aviso: Aviso): boolean {
+  const t = aviso.recebido_em ? Date.parse(aviso.recebido_em) : NaN;
+  return Number.isFinite(t) && Date.now() - t < 10 * 60 * 1000;
+}
+
+function AvisoTela({ aviso, onFechar }: { aviso: Aviso; onFechar: () => void }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  if (!aviso) return null;
+  const [alarme, setAlarme] = useState(() => chegouAgora(aviso));
   const cor = corDoNivel(aviso.nivel);
   const n = aviso.numeros;
 
+  if (alarme) {
+    return (
+      <Modal visible animationType="fade" statusBarTranslucent onRequestClose={() => setAlarme(false)}>
+        <AlarmeAviso aviso={aviso} onAbrir={() => setAlarme(false)} />
+      </Modal>
+    );
+  }
+
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onFechar}>
+    <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onFechar}>
       <View style={styles.fundo}>
-        <View style={[styles.caixa, { marginTop: insets.top + 12, marginBottom: insets.bottom + 12, borderColor: comAlfa(cor, 0.6) }]}>
+        <View
+          style={[
+            styles.caixa,
+            { marginTop: insets.top + 12, marginBottom: insets.bottom + 12, borderColor: comAlfa(cor, 0.6) },
+          ]}
+        >
           <View style={[styles.faixa, { backgroundColor: cor }]} />
           <ScrollView contentContainerStyle={styles.conteudo}>
             <View style={styles.topo}>
@@ -42,11 +68,23 @@ export function AvisoModal({ aviso, onFechar }: { aviso: Aviso | null; onFechar:
               <Text style={styles.chanceTexto}>{aviso.chance.texto}</Text>
             </View>
 
-            <NumerosChuva obs={n.chuva_obs_mm} prev={n.chuva_prev_48h_mm} total={n.chuva_total_mm} nivel={aviso.nivel} />
-            <BarraChuva total={n.chuva_total_mm} atencao={n.limiar_atencao_mm} alerta={n.limiar_alerta_mm} nivel={aviso.nivel} />
+            <NumerosChuva
+              obs={n.chuva_obs_mm}
+              prev={n.chuva_prev_48h_mm}
+              total={n.chuva_total_mm}
+              nivel={aviso.nivel}
+            />
+            <BarraChuva
+              total={n.chuva_total_mm}
+              atencao={n.limiar_atencao_mm}
+              alerta={n.limiar_alerta_mm}
+              nivel={aviso.nivel}
+            />
 
             <Secao titulo="O que pode acontecer" itens={aviso.riscos} />
-            {aviso.sinais_deslizamento.length ? <Secao titulo="Sinais de deslizamento: saia na hora" itens={aviso.sinais_deslizamento} /> : null}
+            {aviso.sinais_deslizamento.length ? (
+              <Secao titulo="Sinais de deslizamento: saia na hora" itens={aviso.sinais_deslizamento} />
+            ) : null}
             <Secao titulo="Como se preparar agora" itens={aviso.preparar} />
             <Secao titulo="Se não conseguir sair a tempo" itens={aviso.se_nao_conseguir_sair} destaque />
 
@@ -74,7 +112,8 @@ export function AvisoModal({ aviso, onFechar }: { aviso: Aviso | null; onFechar:
               <Text style={styles.botaoTexto}>Ver {aviso.nome} no app</Text>
             </Pressable>
             <Text style={styles.rodape}>
-              Aviso do Observatório de Desastres. Complementa, mas não substitui, a Defesa Civil: siga sempre as orientações oficiais.
+              Aviso do Observatório de Desastres. Complementa, mas não substitui, a Defesa Civil: siga sempre as
+              orientações oficiais.
             </Text>
           </ScrollView>
         </View>
