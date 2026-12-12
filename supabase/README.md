@@ -19,6 +19,8 @@ Fonte da verdade do MVP: projeto **`desastres`** (`umihazszvcdfzyibpkyt`).
 | `PLUVIAGRO_API_KEY` | `clima` e `prever` | Mapa ao vivo no app e previsão de 48 h no pin. Sem ela, `clima` responde erro e `prever` usa o Open-Meteo no pin |
 | `CRON_SECRET` | `prever` | Só o cron (header `x-cron-secret`) consegue disparar a rodada |
 | `PLUVIAGRO_MAX_CHAMADAS` (opcional) | `prever` | Teto de consultas à pluvIAgro por rodada (padrão 500) |
+| `GEMINI_API_KEY` | `boletim` | Boletim do dia escrito pelo Gemini. Sem ela, o boletim é montado por regras |
+| `GEMINI_MODEL` (opcional) | `boletim` | Modelo do Gemini (padrão `gemini-3.5-flash-lite`) |
 
 A chave da pluvIAgro **nunca** vai no app nem no corpo da requisição.
 
@@ -27,7 +29,18 @@ supabase link --project-ref umihazszvcdfzyibpkyt
 supabase secrets set PLUVIAGRO_API_KEY=pluvi_live_...
 supabase functions deploy prever
 supabase functions deploy clima
+supabase secrets set GEMINI_API_KEY=...
+supabase functions deploy boletim
 ```
+
+## Boletim do dia (IA)
+
+A function `boletim` pega a rodada ativa, junta as cidades em atenção/alerta de cada estado com o histórico
+de desastres do Atlas (`boletim/historico.json`) e pede ao Gemini um resumo em JSON, usando só esses números.
+Sem a chave, ou se o Gemini falhar, monta o mesmo boletim por regras. O resultado fica em cache até a próxima rodada.
+
+`historico.json` (e `app/assets/data/historico-atlas.json`) saem de
+`python backend/scripts/gerar_historico_atlas.py BD_Atlas_1991_2025_..._Consolidado.csv`.
 
 ## Risco no pin
 

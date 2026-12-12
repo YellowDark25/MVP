@@ -11,6 +11,7 @@ import {
   NumerosChuva,
   TituloSecao,
 } from '@/components/ui';
+import { HistoricoCidade, PorQueConfiar } from '@/components/historico-cidade';
 import { TELEFONE_DEFESA_CIVIL } from '@/config';
 import { Painel } from '@/constants/theme';
 import { useRisco } from '@/context/risco-context';
@@ -72,6 +73,8 @@ export default function CidadeScreen() {
         </Text>
       </Cartao>
 
+      <HistoricoCidade codIbge={m.cod_ibge} nome={m.nome} />
+
       <Botao
         titulo={seguindo ? 'Deixar de seguir' : 'Seguir esta cidade'}
         icone={seguindo ? '☆' : '★'}
@@ -87,6 +90,8 @@ export default function CidadeScreen() {
         variante="secundario"
         onPress={() => Linking.openURL(`tel:${TELEFONE_DEFESA_CIVIL}`)}
       />
+
+      <PorQueConfiar codIbge={m.cod_ibge} />
 
       <View style={styles.aviso}>
         <Text style={styles.avisoTexto}>

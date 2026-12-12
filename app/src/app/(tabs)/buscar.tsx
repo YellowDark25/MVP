@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { AvisoOrigem } from '@/components/aviso-origem';
+import { BoletimCartao } from '@/components/boletim-cartao';
 import { CidadeItem } from '@/components/cidade-item';
 import { Cabecalho, CampoBusca, Filtro, larguraConteudo, useMargensTela, Vazio } from '@/components/ui';
 import { NivelCores, Painel } from '@/constants/theme';
@@ -50,6 +51,7 @@ export default function BuscarScreen() {
           <View style={styles.topo}>
             <Cabecalho titulo="Buscar" subtitulo={`${todos.length.toLocaleString('pt-BR')} cidades do Sul monitoradas`} />
             <CampoBusca value={busca} onChangeText={setBusca} placeholder="Nome da cidade" returnKeyType="search" />
+            {!busca ? <BoletimCartao /> : null}
             {!busca ? (
               <View style={styles.filtros}>
                 <Filtro

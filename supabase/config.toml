@@ -3,3 +3,7 @@ project_id = "umihazszvcdfzyibpkyt"
 
 [functions.prever]
 verify_jwt = false
+
+[functions.boletim]
+# Só lê a rodada pública e devolve texto; o app chama com a chave publicável.
+verify_jwt = false
