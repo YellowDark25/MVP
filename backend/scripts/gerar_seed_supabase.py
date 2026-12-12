@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "supabase" / "seed"
-CHUNK = 200
+CHUNK = 1000
 
 
 def esc(valor: object) -> str:
@@ -51,7 +51,14 @@ def main() -> None:
         )
         (OUT / f"limiares_{i // CHUNK:02d}.sql").write_text(sql, encoding="utf-8")
 
-    print(f"ok: {len(list(OUT.glob('*.sql')))} arquivos em {OUT}")
+    # Arquivo único (municípios + limites) para colar de uma vez no SQL Editor.
+    partes = ["-- Seed do Brasil inteiro: municípios e limites (upsert; pode rodar mais de uma vez).", "begin;"]
+    for nome in sorted(OUT.glob("municipios_*.sql")) + sorted(OUT.glob("limiares_*.sql")):
+        partes.append(nome.read_text(encoding="utf-8"))
+    partes.append("commit;")
+    (OUT / "seed_brasil.sql").write_text("\n\n".join(partes), encoding="utf-8")
+
+    print(f"ok: {len(list(OUT.glob('*.sql')))} arquivos em {OUT} (inclui seed_brasil.sql)")
 
 
 if __name__ == "__main__":

@@ -13,10 +13,11 @@ import {
 } from '@/components/ui';
 import { HistoricoCidade, PorQueConfiar } from '@/components/historico-cidade';
 import { TELEFONE_DEFESA_CIVIL } from '@/config';
+import { NOME_UF } from '@/constants/regioes';
 import { Painel } from '@/constants/theme';
 import { useRisco } from '@/context/risco-context';
+import { dataSimulacao } from '@/services/risco';
 
-const NOME_UF: Record<string, string> = { PR: 'Paraná', SC: 'Santa Catarina', RS: 'Rio Grande do Sul' };
 
 export default function CidadeScreen() {
   const { cod = '' } = useLocalSearchParams<{ cod?: string }>();
@@ -69,7 +70,7 @@ export default function CidadeScreen() {
         <BarraChuva total={m.chuva_total_mm} atencao={m.limiar_atencao_mm} alerta={m.limiar_alerta_mm} nivel={m.nivel} />
         <Text style={styles.rodape}>
           Os limites foram calculados com o histórico de chuva desta cidade.
-          {doc?.referencia ? ` Simulação de ${doc.referencia}.` : atualizado ? ` Atualizado em ${atualizado}.` : ''}
+          {dataSimulacao(doc) ? ` Simulação de ${dataSimulacao(doc)}.` : atualizado ? ` Atualizado em ${atualizado}.` : ''}
         </Text>
       </Cartao>
 
@@ -82,7 +83,7 @@ export default function CidadeScreen() {
         onPress={() => alternarSeguir(m.cod_ibge)}
       />
       {!seguindo ? (
-        <Text style={styles.dica}>Você recebe uma notificação quando {m.nome} entrar em alerta.</Text>
+        <Text style={styles.dica}>Você recebe um aviso quando {m.nome} entrar em atenção ou alerta.</Text>
       ) : null}
       <Botao
         titulo={`Ligar para a Defesa Civil (${TELEFONE_DEFESA_CIVIL})`}
@@ -91,7 +92,7 @@ export default function CidadeScreen() {
         onPress={() => Linking.openURL(`tel:${TELEFONE_DEFESA_CIVIL}`)}
       />
 
-      <PorQueConfiar codIbge={m.cod_ibge} />
+      <PorQueConfiar codIbge={m.cod_ibge} uf={m.uf} />
 
       <View style={styles.aviso}>
         <Text style={styles.avisoTexto}>

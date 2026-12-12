@@ -20,6 +20,8 @@ export type MunicipioRisco = MunicipioBase & {
 };
 
 export type RiscoDoc = {
+  /** Horário de cada lote da rodada nacional (S, MG, SE, NE1, NE2, NO_CO). */
+  lotes?: Record<string, string>;
   atualizado_em: string;
   referencia: string | null;
   fonte_previsao: string;
@@ -84,12 +86,7 @@ export function montarRisco(
     if (!serie) continue;
     itens.push(avaliarMunicipio(m, limiares.get(m.cod_ibge), serie));
   }
-  const resumo = { baixo: 0, atencao: 0, alerta: 0 };
-  for (const it of itens) {
-    if (it.nivel === "baixo") resumo.baixo += 1;
-    else if (it.nivel === "atencao") resumo.atencao += 1;
-    else if (it.nivel === "alerta") resumo.alerta += 1;
-  }
+  const resumo = resumir(itens);
   return {
     atualizado_em: new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00"),
     referencia,
@@ -107,4 +104,14 @@ export function novosAlertas(
   const antes = new Map<number, Nivel>();
   for (const m of anterior?.municipios ?? []) antes.set(m.cod_ibge, m.nivel);
   return atual.municipios.filter((m) => m.nivel === "alerta" && antes.get(m.cod_ibge) !== "alerta");
+}
+
+export function resumir(itens: MunicipioRisco[]): RiscoDoc["resumo"] {
+  const resumo = { baixo: 0, atencao: 0, alerta: 0 };
+  for (const it of itens) {
+    if (it.nivel === "baixo") resumo.baixo += 1;
+    else if (it.nivel === "atencao") resumo.atencao += 1;
+    else if (it.nivel === "alerta") resumo.alerta += 1;
+  }
+  return resumo;
 }

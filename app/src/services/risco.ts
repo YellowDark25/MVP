@@ -99,3 +99,10 @@ export function textoNivel(nivel: Nivel): string {
   if (nivel === 'baixo') return 'Risco baixo';
   return 'Sem dados';
 }
+
+/** Data da simulação (DD/MM/AAAA) quando a rodada é a reconstituição de um dia passado; senão null. */
+export function dataSimulacao(doc: Pick<RiscoDoc, 'referencia' | 'atualizado_em'> | null | undefined): string | null {
+  if (!doc?.referencia || doc.atualizado_em.startsWith(doc.referencia)) return null;
+  const [a, m, d] = doc.referencia.split('-');
+  return `${d}/${m}/${a}`;
+}

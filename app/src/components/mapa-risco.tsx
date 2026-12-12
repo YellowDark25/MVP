@@ -8,10 +8,11 @@ import { SeloRadar } from '@/components/selo-radar';
 import { URL_NOMES } from '@/components/tiles-satelite';
 import { useRadarChuva } from '@/hooks/use-radar-chuva';
 import { type ClimaPonto } from '@/services/clima';
+import { buscarCondicaoPonto, textoProximas6h, type CondicaoPonto } from '@/services/condicao-ponto';
 import { OPACIDADE_RADAR, RADAR_ZOOM_NATIVO_MAX } from '@/services/radar-chuva';
 import { type Municipio } from '@/services/risco';
 
-// Região inicial: o Brasil inteiro. Os dados de risco cobrem o Sul.
+// Região inicial: o Brasil inteiro.
 const REGIAO_BRASIL = { latitude: -14.2, longitude: -51.9, latitudeDelta: 40, longitudeDelta: 40 };
 const ZOOM_CIDADE = { latitudeDelta: 1.4, longitudeDelta: 1.4 };
 const ZOOM_PIN = { latitudeDelta: 0.02, longitudeDelta: 0.02 };
@@ -41,6 +42,8 @@ let linhasEstadosCache: LatLng[][] | null = null;
 /** Mapa nativo (Android/iOS). Na web o arquivo mapa-risco.web.tsx é usado no lugar deste. */
 export function MapaRisco({ municipios, onAbrir, foco }: Props) {
   const [selecionado, setSelecionado] = useState<Municipio | null>(null);
+  const [condicao, setCondicao] = useState<CondicaoPonto | 'carregando' | 'erro' | null>(null);
+  const toqueRef = useRef(0);
   const mapaRef = useRef<MapView>(null);
   const radar = useRadarChuva();
   const insets = useSafeAreaInsets();
@@ -56,7 +59,18 @@ export function MapaRisco({ municipios, onAbrir, foco }: Props) {
   function aoTocar(evento: MapPressEvent) {
     const { latitude, longitude } = evento.nativeEvent.coordinate;
     const cod = municipioNoPonto(latitude, longitude);
-    setSelecionado(cod != null ? (porCodigo.get(cod) ?? null) : null);
+    const municipio = cod != null ? (porCodigo.get(cod) ?? null) : null;
+    setSelecionado(municipio);
+    if (!municipio) {
+      setCondicao(null);
+      return;
+    }
+    // Condição de agora no ponto tocado (Open-Meteo). Ignora respostas de toques antigos.
+    const toque = ++toqueRef.current;
+    setCondicao('carregando');
+    buscarCondicaoPonto(latitude, longitude)
+      .then((c) => toque === toqueRef.current && setCondicao(c))
+      .catch(() => toque === toqueRef.current && setCondicao('erro'));
   }
 
   useEffect(() => {
@@ -115,6 +129,24 @@ export function MapaRisco({ municipios, onAbrir, foco }: Props) {
               {selecionado.chuva_total_mm == null ? 'sem medição' : `${Math.round(selecionado.chuva_total_mm)} mm em 5 dias`}
             </Text>
           </View>
+          <View style={styles.agora}>
+            <Text style={styles.agoraTitulo}>Agora neste ponto</Text>
+            {condicao === 'carregando' ? (
+              <Text style={styles.agoraTexto}>Consultando…</Text>
+            ) : condicao === 'erro' || condicao === null ? (
+              <Text style={styles.agoraTexto}>Não foi possível consultar agora.</Text>
+            ) : (
+              <>
+                <Text style={styles.agoraDestaque}>
+                  {condicao.textoChuvaAgora} · {condicao.descricao}
+                </Text>
+                <Text style={styles.agoraTexto}>
+                  Nuvens {condicao.nuvensPct}% · {condicao.temperaturaC} °C
+                </Text>
+                <Text style={styles.agoraTexto}>{textoProximas6h(condicao)}</Text>
+              </>
+            )}
+          </View>
           <Pressable
             onPress={() => {
               setSelecionado(null);
@@ -154,7 +186,7 @@ function lerIndice(): IndiceMunicipios {
   return indiceCache;
 }
 
-/** Código IBGE do município que contém o ponto, ou null (fora do Sul). */
+/** Código IBGE do município que contém o ponto, ou null (fora do Brasil). */
 function municipioNoPonto(lat: number, lon: number): number | null {
   for (const m of lerIndice()) {
     if (lon < m.x0 || lon > m.x1 || lat < m.y0 || lat > m.y1) continue;
@@ -212,6 +244,10 @@ const styles = StyleSheet.create({
   fechar: { color: '#94a3b8', fontSize: 16 },
   cartaoLinha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cartaoTexto: { color: '#cbd5e1', fontSize: 13 },
+  agora: { borderRadius: 10, padding: 10, gap: 2, backgroundColor: 'rgba(14, 165, 233, 0.12)' },
+  agoraTitulo: { color: '#7dd3fc', fontSize: 11, fontWeight: '800', letterSpacing: 0.5, textTransform: 'uppercase' },
+  agoraDestaque: { color: '#f1f5f9', fontSize: 14, fontWeight: '700' },
+  agoraTexto: { color: '#cbd5e1', fontSize: 13 },
   botaoCidade: { backgroundColor: '#0ea5e9', borderRadius: 10, paddingVertical: 9, alignItems: 'center' },
   botaoCidadeTexto: { color: '#fff', fontWeight: '700', fontSize: 14 },
 });

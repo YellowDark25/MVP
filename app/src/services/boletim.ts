@@ -5,9 +5,18 @@ export type SituacaoEstado = 'alerta' | 'atencao' | 'tranquilo';
 export type Boletim = {
   titulo: string;
   resumo: string;
-  estados: { uf: string; situacao: SituacaoEstado; texto: string }[];
+  /** Uma entrada por região com dados (S, SE, CO, NE, N). */
+  regioes?: { regiao: string; situacao: SituacaoEstado; texto: string }[];
+  /** Formato antigo (por estado do Sul). */
+  estados?: { uf: string; situacao: SituacaoEstado; texto: string }[];
   recomendacoes: string[];
 };
+
+/** Lista única de blocos do boletim (regiões, ou estados no formato antigo), com o nome para mostrar. */
+export function blocosDoBoletim(b: Boletim, nomeRegiao: (codigo: string) => string) {
+  if (b.regioes?.length) return b.regioes.map((r) => ({ chave: r.regiao, nome: nomeRegiao(r.regiao), situacao: r.situacao, texto: r.texto }));
+  return (b.estados ?? []).map((e) => ({ chave: e.uf, nome: e.uf, situacao: e.situacao, texto: e.texto }));
+}
 
 export type RespostaBoletim = {
   boletim: Boletim;

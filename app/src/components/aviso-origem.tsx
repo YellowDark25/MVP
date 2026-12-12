@@ -2,14 +2,18 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { NivelCores, Painel } from '@/constants/theme';
 import { useRisco } from '@/context/risco-context';
+import { dataSimulacao } from '@/services/risco';
 
 /** Selo pequeno que diz de quando são os dados e se são de exemplo, do cache ou do backend. */
 export function AvisoOrigem() {
   const { doc, origem } = useRisco();
   if (!doc) return null;
   const hora = new Date(doc.atualizado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  const simulacao = dataSimulacao(doc);
   const [texto, cor] =
-    origem === 'exemplo'
+    simulacao && origem !== 'exemplo'
+      ? [`Simulação de ${simulacao}`, NivelCores.atencao]
+      : origem === 'exemplo'
       ? [`Dados de exemplo · simulação de ${doc.referencia ?? '—'}`, NivelCores.atencao]
       : origem === 'cache'
         ? [`Sem conexão · última atualização ${hora}`, NivelCores.semDados]

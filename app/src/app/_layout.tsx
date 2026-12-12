@@ -4,6 +4,7 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { ActivityIndicator, useColorScheme, View } from "react-native";
 
+import { AvisosProvider } from "@/context/avisos-context";
 import { RiscoProvider } from "@/context/risco-context";
 import { UsuarioProvider, useUsuario } from "@/context/usuario-context";
 
@@ -16,8 +17,10 @@ export default function RootLayout() {
       <Provider>
         <RiscoProvider>
           <UsuarioProvider>
-            <Navegacao />
-            <StatusBar style="dark" />
+            <AvisosProvider>
+              <Navegacao />
+              <StatusBar style="dark" />
+            </AvisosProvider>
           </UsuarioProvider>
         </RiscoProvider>
       </Provider>

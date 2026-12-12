@@ -14,6 +14,13 @@ export type HistoricoMunicipio = {
   estacao_km?: number | null;
 };
 
+type Teste = {
+  mesmo_dia: { eventos: number; detectados_atencao_pct: number; detectados_alerta_pct: number };
+  vespera: { eventos: number; detectados_atencao_pct: number; detectados_alerta_pct: number };
+  dias_de_alerta_com_desastre_pct: number;
+  alertas_por_estacao_por_ano: number;
+};
+
 type Validacao = {
   fonte_chuva: string;
   periodo_calibracao: string;
@@ -28,6 +35,7 @@ type ArquivoHistorico = {
   fonte: string;
   periodo: string;
   validacao: Validacao;
+  validacao_por_regiao?: Record<string, Teste>;
   por_uf: Record<string, { total: number; ultimos_10_anos: number; municipios_com_registro: number; mortos: number }>;
   municipios: Record<string, HistoricoMunicipio>;
 };
@@ -45,6 +53,13 @@ export function historicoDe(codIbge: number): HistoricoMunicipio | null {
 
 export function validacao(): Validacao {
   return ler().validacao;
+}
+
+/** Validação da região do estado (Sul, Sudeste...), ou a do Sul quando não houver. */
+export function validacaoDaRegiao(regiao: string): Validacao & { regiao: string } {
+  const base = ler().validacao;
+  const daRegiao = ler().validacao_por_regiao?.[regiao];
+  return daRegiao ? { ...base, ...daRegiao, regiao } : { ...base, regiao: 'S' };
 }
 
 export function periodoAtlas(): string {

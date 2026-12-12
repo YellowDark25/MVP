@@ -49,6 +49,21 @@ chuva dos 3 dias anteriores no ponto (Open-Meteo) + chuva prevista de 48 h no po
 comparada com os limites do município do pin. Pins a menos de ~1 km dividem a mesma consulta.
 A resposta da function mostra quantos pins usaram cada fonte (`pins.fonte`) e as falhas da pluvIAgro.
 
+## Brasil inteiro (rodada por lotes)
+
+5.570 municípios em 6 lotes (`functions/prever/lotes.ts`): `S` (padrão), `MG`, `SE`, `NE1`, `NE2`, `NO_CO`.
+Cada lote cabe no tempo da Edge Function e no limite por minuto do Open-Meteo; o lote junta o resultado
+com os demais da rodada anterior.
+
+1. SQL Editor: `seed/seed_brasil.sql` (municípios + limites; pode rodar de novo).
+2. SQL Editor: `migrations/20261212050000_rodada_nacional.sql` (função `rodar_prever(lote)` + agendamento:
+   Sul a cada 6 h, demais lotes 1x/dia às 09:05–09:25 UTC; ~9.100 chamadas/dia ao Open-Meteo).
+3. `supabase functions deploy prever` e `supabase functions deploy boletim`.
+4. Rodar na hora, um lote por vez (uns 3 min entre eles): `select public.rodar_prever('MG');`
+
+Limites fora do Sul: `backend/calibrar_brasil.py` com o INMET horário de 2020–2025
+(`backend/scripts/inmet_horario_para_diario.py`). O Sul mantém a calibração original.
+
 ## Rodar a previsão (manual)
 
 ```bash

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { AvisoOrigem } from '@/components/aviso-origem';
 import { BoletimCartao } from '@/components/boletim-cartao';
 import { CidadeItem } from '@/components/cidade-item';
 import { Cabecalho, CampoBusca, Filtro, larguraConteudo, useMargensTela, Vazio } from '@/components/ui';
+import { NOME_REGIAO, ORDEM_REGIOES, REGIAO_DA_UF, type Regiao } from '@/constants/regioes';
 import { NivelCores, Painel } from '@/constants/theme';
 import { useRisco } from '@/context/risco-context';
 import { normalizar, type Municipio } from '@/services/risco';
@@ -16,10 +17,26 @@ export default function BuscarScreen() {
   const { doc } = useRisco();
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<FiltroNivel>('risco');
+  const [regiao, setRegiao] = useState<Regiao | null>(null);
   const margens = useMargensTela();
 
-  const todos = useMemo(() => doc?.municipios ?? [], [doc]);
-  const contagem = doc?.resumo ?? { alerta: 0, atencao: 0, baixo: 0 };
+  const brasil = useMemo(() => doc?.municipios ?? [], [doc]);
+  // Regiões que têm dados na rodada atual (antes da rodada nacional, só o Sul).
+  const regioes = useMemo(
+    () => ORDEM_REGIOES.filter((r) => brasil.some((m) => REGIAO_DA_UF[m.uf] === r)),
+    [brasil],
+  );
+  const todos = useMemo(
+    () => (regiao ? brasil.filter((m) => REGIAO_DA_UF[m.uf] === regiao) : brasil),
+    [brasil, regiao],
+  );
+  const contagem = useMemo(
+    () => ({
+      alerta: todos.filter((m) => m.nivel === 'alerta').length,
+      atencao: todos.filter((m) => m.nivel === 'atencao').length,
+    }),
+    [todos],
+  );
 
   // Sem busca: cidades em risco (filtradas pelo nível escolhido), da pior para a melhor.
   // Com busca: filtra pelo nome em todas as cidades.
@@ -49,9 +66,20 @@ export default function BuscarScreen() {
         contentContainerStyle={[larguraConteudo, { paddingBottom: margens.base }]}
         ListHeaderComponent={
           <View style={styles.topo}>
-            <Cabecalho titulo="Buscar" subtitulo={`${todos.length.toLocaleString('pt-BR')} cidades do Sul monitoradas`} />
+            <Cabecalho
+              titulo="Buscar"
+              subtitulo={`${brasil.length.toLocaleString('pt-BR')} cidades monitoradas${regioes.length === 1 ? ` no ${NOME_REGIAO[regioes[0]]}` : ' no Brasil'}`}
+            />
             <CampoBusca value={busca} onChangeText={setBusca} placeholder="Nome da cidade" returnKeyType="search" />
             {!busca ? <BoletimCartao /> : null}
+            {!busca && regioes.length > 1 ? (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filtros}>
+                <Filtro rotulo="Brasil" ativo={regiao === null} onPress={() => setRegiao(null)} />
+                {regioes.map((r) => (
+                  <Filtro key={r} rotulo={NOME_REGIAO[r]} ativo={regiao === r} onPress={() => setRegiao(r)} />
+                ))}
+              </ScrollView>
+            ) : null}
             {!busca ? (
               <View style={styles.filtros}>
                 <Filtro
@@ -84,7 +112,7 @@ export default function BuscarScreen() {
         }
         ListEmptyComponent={
           busca ? (
-            <Vazio icone="?" titulo="Nenhuma cidade encontrada" texto={`Não achamos “${busca}” entre as cidades do Sul.`} />
+            <Vazio icone="?" titulo="Nenhuma cidade encontrada" texto={`Não achamos “${busca}” entre as cidades monitoradas.`} />
           ) : (
             <Vazio icone="✓" titulo="Tudo tranquilo" texto="Nenhuma cidade com esse nível de risco agora." />
           )

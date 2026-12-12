@@ -1,10 +1,11 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
+import { ufsDoLote } from "./lotes.ts";
 import { chuvaDiariaPontos, previsao } from "./openmeteo.ts";
 import { avaliarPin, chavePonto, mensagemPin, municipioMaisProximo, refMunicipio, type RiscoPin } from "./pins.ts";
 import { chavePluviagro, previsao48hPonto } from "./pluviagro.ts";
-import { montarRisco, novosAlertas, somaValida, type Limiar, type MunicipioBase, type RiscoDoc } from "./risco.ts";
+import { montarRisco, novosAlertas, resumir, somaValida, type Limiar, type MunicipioBase, type RiscoDoc } from "./risco.ts";
 
 const EXPO_PUSH = "https://exp.host/--/api/v2/push/send";
 /** Teto de consultas à pluvIAgro por rodada (pins próximos já dividem a mesma consulta). */
@@ -44,6 +45,31 @@ function autorizado(req: Request): boolean {
   return token.startsWith("eyJ") || token.startsWith("sb_");
 }
 
+/** A API devolve no máximo 1.000 linhas por consulta: busca tudo em páginas. */
+async function todasAsLinhas<T>(consulta: (de: number, ate: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
+  const saida: T[] = [];
+  const PAGINA = 1000;
+  for (let de = 0; ; de += PAGINA) {
+    const { data, error } = await consulta(de, de + PAGINA - 1);
+    if (error) throw new Error(error.message);
+    saida.push(...(data ?? []));
+    if (!data || data.length < PAGINA) return saida;
+  }
+}
+
+/** Lote pedido: ?lote=NE1 ou {"lote": "NE1"}. Sem lote: Sul (compatível com o cron antigo). */
+async function loteDoPedido(req: Request): Promise<string | null> {
+  const daUrl = new URL(req.url).searchParams.get("lote");
+  if (daUrl) return daUrl;
+  if (req.method !== "POST") return null;
+  try {
+    const corpo = await req.clone().json();
+    return typeof corpo?.lote === "string" ? corpo.lote : null;
+  } catch {
+    return null;
+  }
+}
+
 async function enviarExpo(mensagens: Array<Record<string, unknown>>) {
   if (!mensagens.length) return;
   for (let i = 0; i < mensagens.length; i += 100) {
@@ -81,20 +107,25 @@ Deno.serve(async (req: Request) => {
 
   const supabase = createClient(url, service, { auth: { persistSession: false } });
 
-  const { data: munsRaw, error: errMun } = await supabase
-    .from("municipios")
-    .select("cod_ibge, nome, uf, lat, lon")
-    .order("cod_ibge");
-  if (errMun) return json({ erro: errMun.message }, 500);
-  const municipios = (munsRaw ?? []) as MunicipioBase[];
-  if (!municipios.length) return json({ erro: "tabela municipios vazia — rode o seed" }, 500);
+  const pedido = ufsDoLote(await loteDoPedido(req));
+  if (!pedido) return json({ erro: "lote desconhecido" }, 400);
+  const { lote, ufs } = pedido;
 
-  const { data: limRaw, error: errLim } = await supabase
-    .from("limiares")
-    .select("cod_ibge, atencao_mm, alerta_mm");
-  if (errLim) return json({ erro: errLim.message }, 500);
+  let municipios: MunicipioBase[];
+  let limRaw: { cod_ibge: number; atencao_mm: number; alerta_mm: number }[];
+  try {
+    municipios = await todasAsLinhas<MunicipioBase>((de, ate) =>
+      supabase.from("municipios").select("cod_ibge, nome, uf, lat, lon").in("uf", ufs).order("cod_ibge").range(de, ate)
+    );
+    limRaw = await todasAsLinhas((de, ate) =>
+      supabase.from("limiares").select("cod_ibge, atencao_mm, alerta_mm").order("cod_ibge").range(de, ate)
+    );
+  } catch (e) {
+    return json({ erro: e instanceof Error ? e.message : String(e) }, 500);
+  }
+  if (!municipios.length) return json({ erro: `sem municípios para o lote ${lote} — rode o seed_brasil.sql` }, 500);
   const limiares = new Map<number, Limiar>();
-  for (const row of limRaw ?? []) {
+  for (const row of limRaw) {
     limiares.set(row.cod_ibge as number, {
       atencao_mm: Number(row.atencao_mm),
       alerta_mm: Number(row.alerta_mm),
@@ -116,7 +147,19 @@ Deno.serve(async (req: Request) => {
   }
 
   const hoje = new Date().toISOString().slice(0, 10);
-  const doc = montarRisco(municipios, limiares, chuvas, "open-meteo (previsão)", hoje);
+  const docLote = montarRisco(municipios, limiares, chuvas, "open-meteo (previsão)", hoje);
+
+  // Junta com os outros lotes da rodada anterior, se ela for de previsão real (não simulação/exemplo).
+  const doLote = new Set(ufs);
+  const anteriorReal = anterior?.fonte_previsao?.startsWith("open-meteo (previsão)") ? anterior : null;
+  const outros = (anteriorReal?.municipios ?? []).filter((m) => !doLote.has(m.uf));
+  const todos = [...outros, ...docLote.municipios].sort((a, b) => a.cod_ibge - b.cod_ibge);
+  const doc: RiscoDoc = {
+    ...docLote,
+    municipios: todos,
+    resumo: resumir(todos),
+    lotes: { ...(anteriorReal?.lotes ?? {}), [lote]: docLote.atualizado_em },
+  };
 
   await supabase.from("risco_rodadas").update({ ativa: false }).eq("ativa", true);
 
@@ -155,7 +198,7 @@ Deno.serve(async (req: Request) => {
     if (error) return json({ erro: error.message, etapa: "risco_municipios" }, 500);
   }
 
-  const alertas = novosAlertas(anterior, doc);
+  const alertas = novosAlertas(anterior, docLote);
   let pushCidades = 0;
   if (alertas.length) {
     const codigos = alertas.map((a) => a.cod_ibge);
@@ -180,10 +223,15 @@ Deno.serve(async (req: Request) => {
   // ---- Pins: risco no ponto exato -------------------------------------------------
   // Observado (3 dias) no ponto pelo Open-Meteo + previsto (48 h) no ponto pela pluvIAgro,
   // com reserva no Open-Meteo, comparado com os limites do município do pin.
-  const { data: usuarios, error: errUsu } = await supabase
+  const { data: usuariosTodos, error: errUsu } = await supabase
     .from("usuarios")
     .select("id, nome, token, latitude, longitude, municipio, risco");
   if (errUsu) return json({ erro: errUsu.message, etapa: "usuarios" }, 500);
+  // Só os pins deste lote (pelo estado do município do cadastro; sem município, ficam com o Sul).
+  const usuarios = (usuariosTodos ?? []).filter((u) => {
+    const uf = (u.municipio as { uf?: string } | null)?.uf;
+    return uf ? doLote.has(uf) : lote === "S";
+  });
 
   const porCod = new Map(municipios.map((m) => [m.cod_ibge, m]));
   const riscoPorCod = new Map(doc.municipios.map((m) => [m.cod_ibge, m]));
@@ -296,6 +344,8 @@ Deno.serve(async (req: Request) => {
 
   return json({
     ok: true,
+    lote,
+    municipios_do_lote: docLote.municipios.length,
     municipios: doc.municipios.length,
     resumo: doc.resumo,
     push_cidades: pushCidades,

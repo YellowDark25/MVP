@@ -16,7 +16,7 @@ import { useUsuario } from '@/context/usuario-context';
 import { useClimaAoVivo } from '@/hooks/use-clima-ao-vivo';
 import { useClimaLocalidade } from '@/hooks/use-clima-localidade';
 import { INTERVALO_CLIMA_MS } from '@/services/clima';
-import { normalizar, type Municipio, type Origem, type RiscoDoc } from '@/services/risco';
+import { dataSimulacao, normalizar, type Municipio, type Origem, type RiscoDoc } from '@/services/risco';
 
 const MARGEM_BARRA = 16;
 const PESO = { alerta: 0, atencao: 1, baixo: 2 } as const;
@@ -130,8 +130,10 @@ function filtrarCidades(municipios: Municipio[], busca: string): Municipio[] {
 function textoOrigem(doc: RiscoDoc, origem: Origem, climaCarregando: boolean, erroClima: string | null): string {
   const base =
     origem === 'exemplo'
-      ? `Exemplo · ${doc.referencia ?? '—'}`
-      : origem === 'cache'
+      ? `Exemplo · ${dataSimulacao(doc) ?? doc.referencia ?? '—'}`
+      : dataSimulacao(doc)
+        ? `Simulação de ${dataSimulacao(doc)}`
+        : origem === 'cache'
         ? 'Sem conexão · última cópia salva'
         : `Risco ${new Date(doc.atualizado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`;
   if (climaCarregando) return `${base} · clima ao vivo…`;

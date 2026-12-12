@@ -4,7 +4,8 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { Cartao, comAlfa, TituloSecao } from '@/components/ui';
 import { NivelCores, Painel } from '@/constants/theme';
 import { useRisco } from '@/context/risco-context';
-import { buscarBoletim, type RespostaBoletim, type SituacaoEstado } from '@/services/boletim';
+import { NOME_REGIAO } from '@/constants/regioes';
+import { blocosDoBoletim, buscarBoletim, type RespostaBoletim, type SituacaoEstado } from '@/services/boletim';
 
 const COR: Record<SituacaoEstado, string> = {
   alerta: NivelCores.alerta,
@@ -13,7 +14,7 @@ const COR: Record<SituacaoEstado, string> = {
 };
 const ROTULO: Record<SituacaoEstado, string> = { alerta: 'Alerta', atencao: 'Atenção', tranquilo: 'Tranquilo' };
 
-/** Boletim do dia (IA ou regras), recolhível. Some se a function não responder. */
+/** Boletim do dia, recolhível. Some se a function não responder. */
 export function BoletimCartao() {
   const { doc } = useRisco();
   const [resp, setResp] = useState<RespostaBoletim | null>(null);
@@ -44,26 +45,19 @@ export function BoletimCartao() {
   }
   if (!resp) return null;
 
-  const { boletim, fonte, modelo } = resp;
-  const ia = fonte === 'gemini';
+  const { boletim } = resp;
+  const blocos = blocosDoBoletim(boletim, (c) => NOME_REGIAO[c as keyof typeof NOME_REGIAO] ?? c);
   return (
     <Cartao style={[styles.cartao, { borderColor: comAlfa(Painel.acento, 0.35) }]}>
-      <View style={styles.topo}>
-        <TituloSecao>Boletim do dia</TituloSecao>
-        <View style={[styles.selo, ia && styles.seloIa]}>
-          <Text style={[styles.seloTexto, ia && { color: Painel.acento }]}>
-            {ia ? `✦ Gerado por IA · ${nomeModelo(modelo)}` : 'Gerado automaticamente'}
-          </Text>
-        </View>
-      </View>
+      <TituloSecao>Boletim do dia</TituloSecao>
       <Text style={styles.titulo}>{boletim.titulo}</Text>
       <Text style={styles.texto}>{boletim.resumo}</Text>
 
       <View style={styles.estados}>
-        {boletim.estados.map((e) => (
-          <View key={e.uf} style={[styles.estado, { borderColor: comAlfa(COR[e.situacao], 0.4) }]}>
+        {blocos.map((e) => (
+          <View key={e.chave} style={[styles.estado, { borderColor: comAlfa(COR[e.situacao], 0.4) }]}>
             <View style={[styles.ponto, { backgroundColor: COR[e.situacao] }]} />
-            <Text style={styles.uf}>{e.uf}</Text>
+            <Text style={styles.uf}>{e.nome}</Text>
             <Text style={[styles.situacao, { color: COR[e.situacao] }]}>{ROTULO[e.situacao]}</Text>
           </View>
         ))}
@@ -71,9 +65,9 @@ export function BoletimCartao() {
 
       {aberto ? (
         <View style={styles.detalhes}>
-          {boletim.estados.map((e) => (
-            <View key={e.uf} style={styles.paragrafo}>
-              <Text style={[styles.ufTitulo, { color: COR[e.situacao] }]}>{e.uf}</Text>
+          {blocos.map((e) => (
+            <View key={e.chave} style={styles.paragrafo}>
+              <Text style={[styles.ufTitulo, { color: COR[e.situacao] }]}>{e.nome}</Text>
               <Text style={styles.texto}>{e.texto}</Text>
             </View>
           ))}
@@ -88,9 +82,8 @@ export function BoletimCartao() {
             </View>
           ) : null}
           <Text style={styles.rodape}>
-            {ia
-              ? 'Texto escrito por IA a partir da previsão e do histórico do Atlas. Pode conter imprecisões: confira os números em cada cidade.'
-              : 'Texto montado automaticamente a partir da previsão e do histórico do Atlas.'}
+            Resumo automático a partir da previsão de chuva e do histórico do Atlas. Confira os números de cada cidade
+            tocando nela na lista abaixo.
           </Text>
         </View>
       ) : null}
@@ -102,24 +95,15 @@ export function BoletimCartao() {
   );
 }
 
-function nomeModelo(modelo: string | null): string {
-  if (!modelo) return 'Gemini';
-  return modelo.replace(/^gemini-/, 'Gemini ').replace(/-/g, ' ');
-}
-
 const styles = StyleSheet.create({
   cartao: { marginHorizontal: 16, gap: 10 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  topo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  selo: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: Painel.cartaoAlto },
-  seloIa: { backgroundColor: comAlfa(Painel.acento, 0.12) },
-  seloTexto: { color: Painel.textoSecundario, fontSize: 11, fontWeight: '700' },
   titulo: { color: Painel.textoForte, fontSize: 18, fontWeight: '800', lineHeight: 24 },
   texto: { color: Painel.texto, fontSize: 14, lineHeight: 20 },
   sub: { color: Painel.textoSecundario, fontSize: 13 },
-  estados: { flexDirection: 'row', gap: 8 },
+  estados: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  // Cada região do tamanho do próprio texto, quebrando linha quando não couber.
   estado: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,

@@ -5,6 +5,8 @@ import { horaDoQuadro } from '@/services/radar-chuva';
 
 type Props = {
   radar: EstadoRadar;
+  /** Liga/desliga as nuvens de tempestade por satélite (só a web passa). */
+  nuvens?: { ativo: boolean; alternar: () => void };
   /** Canto do mapa onde o selo fica. Padrão: esquerda. */
   lado?: 'esquerda' | 'direita';
   /** Ajuste de posição (ex.: subir acima da barra de abas no iOS). */
@@ -15,7 +17,7 @@ type Props = {
 const CORES_ESCALA = ['#88ddee', '#00a3e0', '#0077aa', '#005588', '#ffee00', '#ffaa00', '#ff4400', '#c10000'];
 
 /** Selo no canto do mapa: play/pausa da animação, horário da imagem, linha do tempo e escala de cores. */
-export function SeloRadar({ radar, lado = 'esquerda', style }: Props) {
+export function SeloRadar({ radar, nuvens, lado = 'esquerda', style }: Props) {
   const canto = lado === 'direita' ? styles.direita : styles.esquerda;
   const { quadro, quadros, indice, tocando, alternar, erro } = radar;
   if (!quadro && !erro) return null;
@@ -69,6 +71,14 @@ export function SeloRadar({ radar, lado = 'esquerda', style }: Props) {
         </View>
         <Text style={styles.escalaTexto}>forte</Text>
       </View>
+      {nuvens ? (
+        <Pressable onPress={nuvens.alternar} style={styles.linha} accessibilityRole="switch" accessibilityState={{ checked: nuvens.ativo }}>
+          <View style={[styles.caixa, nuvens.ativo && styles.caixaAtiva]}>{nuvens.ativo ? <Text style={styles.check}>✓</Text> : null}</View>
+          <Text style={styles.escalaTexto}>
+            Nuvens de tempestade <Text style={{ color: '#c4b5fd' }}>■</Text> (satélite)
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -143,4 +153,7 @@ const styles = StyleSheet.create({
   escala: { flexDirection: 'row', borderRadius: 3, overflow: 'hidden' },
   faixa: { width: 12, height: 6 },
   escalaTexto: { color: '#94a3b8', fontSize: 10 },
+  caixa: { width: 13, height: 13, borderRadius: 3, borderWidth: 1, borderColor: '#64748b', alignItems: 'center', justifyContent: 'center' },
+  caixaAtiva: { backgroundColor: '#0ea5e9', borderColor: '#0ea5e9' },
+  check: { color: '#fff', fontSize: 9, fontWeight: '800', lineHeight: 11 },
 });

@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Cartao, comAlfa, TituloSecao } from '@/components/ui';
 import { NivelCores, Painel } from '@/constants/theme';
-import { historicoDe, mesAno, periodoAtlas, validacao } from '@/services/historico';
+import { NOME_REGIAO, REGIAO_DA_UF } from '@/constants/regioes';
+import { historicoDe, mesAno, periodoAtlas, validacaoDaRegiao } from '@/services/historico';
 
 const fmt = (n: number) => n.toLocaleString('pt-BR');
 
@@ -63,9 +64,10 @@ export function HistoricoCidade({ codIbge, nome }: { codIbge: number; nome: stri
 }
 
 /** Como os limites foram calibrados e quanto eles acertaram nos desastres reais do Atlas. */
-export function PorQueConfiar({ codIbge }: { codIbge: number }) {
+export function PorQueConfiar({ codIbge, uf }: { codIbge: number; uf: string }) {
   const [aberto, setAberto] = useState(false);
-  const v = validacao();
+  const v = validacaoDaRegiao(REGIAO_DA_UF[uf] ?? 'S');
+  const nomeRegiao = NOME_REGIAO[v.regiao as keyof typeof NOME_REGIAO] ?? 'Sul';
   const h = historicoDe(codIbge);
   return (
     <Cartao style={{ gap: 10 }}>
@@ -86,8 +88,8 @@ export function PorQueConfiar({ codIbge }: { codIbge: number }) {
             <Metrica valor={`${v.dias_de_alerta_com_desastre_pct.toLocaleString('pt-BR')}%`} rotulo="dos alertas tiveram desastre em até 2 dias" cor={Painel.acento} />
           </View>
           <Text style={styles.sub}>
-            Teste com {fmt(v.vespera.eventos)} desastres por chuva do Atlas (2020–2025) e a chuva medida pelo INMET
-            ({v.periodo_calibracao}). Cada estação gera em média {v.alertas_por_estacao_por_ano} alertas por ano.
+            Teste com {fmt(v.vespera.eventos)} desastres por chuva do Atlas no {nomeRegiao} (2020–2025) e a chuva
+            medida pelas estações do INMET. Cada estação gera em média {v.alertas_por_estacao_por_ano} alertas por ano.
             {h?.estacao ? ` Os limites desta cidade vêm da estação ${h.estacao} do INMET, a ${h.estacao_km} km.` : ''}
           </Text>
         </View>

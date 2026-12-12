@@ -10,14 +10,15 @@ import { Platform } from 'react-native';
  */
 export const rodandoNoExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
-});
+if (Platform.OS !== 'web')
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false,
+    }),
+  });
 
 async function prepararCanal() {
   if (Platform.OS === 'android') {
@@ -28,7 +29,18 @@ async function prepararCanal() {
   }
 }
 
+/** Já tem permissão para notificar? (não pergunta nada) */
+export async function temPermissao(): Promise<boolean> {
+  if (Platform.OS === 'web') return typeof Notification !== 'undefined' && Notification.permission === 'granted';
+  return (await Notifications.getPermissionsAsync()).granted;
+}
+
 export async function pedirPermissao(): Promise<boolean> {
+  if (Platform.OS === 'web') {
+    if (typeof Notification === 'undefined') return false;
+    if (Notification.permission === 'granted') return true;
+    return (await Notification.requestPermission()) === 'granted';
+  }
   await prepararCanal();
   const atual = await Notifications.getPermissionsAsync();
   if (atual.granted) return true;
@@ -38,6 +50,7 @@ export async function pedirPermissao(): Promise<boolean> {
 
 /** Token para o backend mandar push. Devolve null quando não dá (Expo Go no Android, emulador, sem projectId). */
 export async function obterTokenPush(): Promise<string | null> {
+  if (Platform.OS === 'web') return null;
   if (!Device.isDevice) return null;
   if (rodandoNoExpoGo && Platform.OS === 'android') return null;
   if (!(await pedirPermissao())) return null;
@@ -53,9 +66,58 @@ export async function obterTokenPush(): Promise<string | null> {
 
 /** Notificação gerada pelo próprio app (funciona no Expo Go; serve de demonstração e de reserva ao push). */
 export async function notificarLocal(titulo: string, corpo: string) {
+  if (Platform.OS === 'web') {
+    // No navegador: notificação do sistema, se a pessoa permitiu (o pop-up do app aparece de qualquer jeito).
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted')
+      new Notification(titulo, { body: corpo });
+    return;
+  }
   if (!(await pedirPermissao())) return;
   await Notifications.scheduleNotificationAsync({
     content: { title: titulo, body: corpo, sound: 'default' },
     trigger: null,
   });
+}
+
+/**
+ * Notificação daqui a alguns segundos (demonstração: dá tempo de bloquear a tela e ver chegar).
+ * `dados` volta no toque, para o app abrir o aviso certo.
+ */
+export async function notificarEm(titulo: string, corpo: string, segundos: number, dados: Record<string, string>) {
+  if (Platform.OS === 'web') {
+    setTimeout(() => {
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted')
+          new Notification(titulo, { body: corpo });
+      } catch {
+        // Android Chrome não deixa criar notificação fora de service worker: fica só o pop-up do app.
+      }
+    }, segundos * 1000);
+    return;
+  }
+  if (!(await pedirPermissao())) return;
+  await Notifications.scheduleNotificationAsync({
+    content: { title: titulo, body: corpo, sound: 'default', data: dados },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: segundos,
+      channelId: 'alertas',
+    },
+  });
+}
+
+/** Avisa quando chega uma notificação (app aberto) e quando a pessoa toca nela. */
+export function ouvirNotificacoes(
+  aoChegar: (dados: Record<string, unknown>) => void,
+  aoTocar: (dados: Record<string, unknown>) => void,
+) {
+  if (Platform.OS === 'web') return () => undefined;
+  const a = Notifications.addNotificationReceivedListener((n) => aoChegar(n.request.content.data ?? {}));
+  const b = Notifications.addNotificationResponseReceivedListener((r) =>
+    aoTocar(r.notification.request.content.data ?? {}),
+  );
+  return () => {
+    a.remove();
+    b.remove();
+  };
 }

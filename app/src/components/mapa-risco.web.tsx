@@ -8,6 +8,14 @@ import { SeloRadar } from '@/components/selo-radar';
 import { ThemedText } from '@/components/themed-text';
 import { useRadarChuva } from '@/hooks/use-radar-chuva';
 import { type ClimaPonto, textoIntensidade, textoMarcoTimeline } from '@/services/clima';
+import { buscarCondicaoPonto, textoProximas6h } from '@/services/condicao-ponto';
+import {
+  ATRIBUICAO_NUVENS,
+  filtrarNuvens,
+  INTERVALO_NUVENS_MS,
+  NUVENS_ZOOM_NATIVO_MAX,
+  URL_NUVENS,
+} from '@/services/nuvens-satelite';
 import { ATRIBUICAO_RADAR, OPACIDADE_RADAR, RADAR_ZOOM_NATIVO_MAX } from '@/services/radar-chuva';
 import { textoNivel, type Municipio, type Nivel } from '@/services/risco';
 import 'leaflet/dist/leaflet.css';
@@ -61,6 +69,7 @@ export function MapaRisco({
   const municipiosRef = useRef(municipios);
   const visiveisRef = useRef(onMunicipiosVisiveisChange);
   const [pronto, setPronto] = useState(false);
+  const [mostrarNuvens, setMostrarNuvens] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
   abrirRef.current = onAbrir;
@@ -162,6 +171,19 @@ export function MapaRisco({
     };
   }, [urlRadar, urlsRadar, tocando, pronto]);
 
+  // Nuvens de tempestade por satélite (GOES): cobre onde o radar não alcança.
+  useEffect(() => {
+    const mapa = mapaRef.current;
+    if (!pronto || !mapa || !mostrarNuvens) return;
+    const camada = criarCamadaNuvens();
+    camada.addTo(mapa);
+    const id = window.setInterval(() => camada.redraw(), INTERVALO_NUVENS_MS);
+    return () => {
+      window.clearInterval(id);
+      mapa.removeLayer(camada);
+    };
+  }, [pronto, mostrarNuvens]);
+
   useEffect(() => {
     const mapa = mapaRef.current;
     if (!pronto || !foco || !mapa) return;
@@ -212,7 +234,7 @@ export function MapaRisco({
         }}
         style={StyleSheet.absoluteFill}
       />
-      <SeloRadar radar={radar} />
+      <SeloRadar radar={radar} nuvens={{ ativo: mostrarNuvens, alternar: () => setMostrarNuvens((v) => !v) }} />
       {erro ? (
         <ThemedText type="small" style={styles.erro}>
           {erro}
@@ -235,9 +257,22 @@ function montarMapa(host: HTMLElement): MapaLeaflet {
     chuva.style.zIndex = '430';
     chuva.style.pointerEvents = 'none';
   }
+  mapa.createPane('nuvens');
+  const nuvens = mapa.getPane('nuvens');
+  if (nuvens) {
+    // Abaixo do radar: onde há radar, a chuva medida fica por cima.
+    nuvens.style.zIndex = '425';
+    nuvens.style.pointerEvents = 'none';
+    // Desfoque na camada inteira: some com os "degraus" dos pixels do satélite, sem emenda entre tiles.
+    nuvens.style.filter = 'blur(4px)';
+  }
   mapa.createPane('estados');
   const estados = mapa.getPane('estados');
-  if (estados) estados.style.zIndex = '420';
+  if (estados) {
+    estados.style.zIndex = '420';
+    // Só desenho: o clique tem que chegar nos municípios, que ficam por baixo.
+    estados.style.pointerEvents = 'none';
+  }
   mapa.createPane('nomes');
   const nomes = mapa.getPane('nomes');
   if (nomes) {
@@ -310,7 +345,48 @@ function ligarCidade(
   if (!municipio) return;
   const clima = climaPorCodigo?.get(municipio.cod_ibge);
   layer.bindTooltip(rotulo(municipio, clima), { sticky: true });
-  layer.bindPopup(() => popupDaCidade(municipio, abrir, clima));
+  // Clique: popup no ponto exato, com a condição de agora consultada na hora para aquele ponto.
+  layer.on('click', (evento: L.LeafletMouseEvent) => {
+    const mapa = (evento.target as { _map?: MapaLeaflet })._map;
+    if (!mapa) return;
+    const conteudo = popupDaCidade(municipio, abrir, clima);
+    conteudo.insertBefore(blocoAgora(evento.latlng.lat, evento.latlng.lng), conteudo.children[2] ?? null);
+    L.popup({ maxWidth: 300 }).setLatLng(evento.latlng).setContent(conteudo).openOn(mapa);
+  });
+}
+
+/** "Agora neste ponto": chuva agora, nuvens, temperatura e próximas 6 h (Open-Meteo), preenchido ao chegar. */
+function blocoAgora(lat: number, lon: number): HTMLElement {
+  const bloco = document.createElement('div');
+  bloco.style.margin = '8px 0 2px';
+  bloco.style.padding = '8px 10px';
+  bloco.style.borderRadius = '10px';
+  bloco.style.background = '#eef6fb';
+  const titulo = document.createElement('div');
+  titulo.textContent = 'Agora neste ponto';
+  titulo.style.fontWeight = '700';
+  titulo.style.fontSize = '12px';
+  titulo.style.color = '#0369a1';
+  const corpo = document.createElement('div');
+  corpo.textContent = 'Consultando…';
+  corpo.style.marginTop = '4px';
+  bloco.append(titulo, corpo);
+  buscarCondicaoPonto(lat, lon)
+    .then((c) => {
+      corpo.innerHTML = '';
+      const linha1 = document.createElement('div');
+      linha1.textContent = `${c.textoChuvaAgora} · ${c.descricao}`;
+      linha1.style.fontWeight = '600';
+      const linha2 = document.createElement('div');
+      linha2.textContent = `Nuvens ${c.nuvensPct}% · ${c.temperaturaC} °C`;
+      const linha3 = document.createElement('div');
+      linha3.textContent = textoProximas6h(c);
+      corpo.append(linha1, linha2, linha3);
+    })
+    .catch(() => {
+      corpo.textContent = 'Não foi possível consultar agora.';
+    });
+  return bloco;
 }
 
 function enquadrarBrasil(mapa: MapaLeaflet, espacoTopo: number) {
@@ -400,6 +476,44 @@ function elementoTimeline(clima: ClimaPonto): HTMLElement {
   }
   bloco.append(titulo, lista);
   return bloco;
+}
+
+/** Camada do GOES filtrada no navegador: só os topos de nuvem frios ficam visíveis. */
+function criarCamadaNuvens(): TileLayer {
+  const Camada = L.TileLayer.extend({
+    createTile(coords: L.Coords, pronto: L.DoneCallback) {
+      const tela = document.createElement('canvas');
+      tela.width = 256;
+      tela.height = 256;
+      const imagem = new Image();
+      imagem.crossOrigin = 'anonymous';
+      imagem.onload = () => {
+        const ctx = tela.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return pronto(undefined, tela);
+        ctx.drawImage(imagem, 0, 0, 256, 256);
+        try {
+          const dados = ctx.getImageData(0, 0, 256, 256);
+          filtrarNuvens(dados.data);
+          ctx.putImageData(dados, 0, 0);
+        } catch {
+          ctx.clearRect(0, 0, 256, 256);
+        }
+        pronto(undefined, tela);
+      };
+      imagem.onerror = () => pronto(new Error('nuvens indisponíveis'), tela);
+      imagem.src = (this as unknown as TileLayer).getTileUrl(coords);
+      return tela;
+    },
+  });
+  const Construtor = Camada as unknown as new (url: string, opcoes?: L.TileLayerOptions) => TileLayer;
+  return new Construtor(URL_NUVENS, {
+    pane: 'nuvens',
+    maxNativeZoom: NUVENS_ZOOM_NATIVO_MAX,
+    maxZoom: 19,
+    opacity: 0.9,
+    attribution: ATRIBUICAO_NUVENS,
+    className: 'radar-chuva',
+  });
 }
 
 /** Acima do zoom 7 a imagem do radar é ampliada: força interpolação suave em vez de pixels duros. */

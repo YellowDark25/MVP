@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AtivarAvisos, TestarAviso } from '@/components/ativar-avisos';
 import {
   BarraChuva,
   Botao,
@@ -93,6 +94,11 @@ export default function MeuLocalScreen() {
         subtitulo={mun ? `Seu local fica em ${mun.nome} – ${mun.uf}` : 'Seu local marcado'}
       />
 
+      <View style={styles.avisos}>
+        <AtivarAvisos mostrarLista={false} />
+        <TestarAviso />
+      </View>
+
       <View style={styles.bloco}>
         <Cartao style={nivel ? { borderColor: corBorda(nivel) } : null}>
           <View style={styles.linhaTopo}>
@@ -155,6 +161,7 @@ const styles = StyleSheet.create({
   tela: { flex: 1, backgroundColor: Painel.fundo },
   conteudo: { gap: 4 },
   bloco: { gap: 14, paddingHorizontal: 16 },
+  avisos: { marginBottom: 14, gap: 14 },
   linhaTopo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   coordenadas: { color: Painel.textoFraco, fontSize: 12, fontVariant: ['tabular-nums'] },
   explicacao: { color: Painel.texto, fontSize: 14, lineHeight: 20 },

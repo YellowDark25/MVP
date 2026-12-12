@@ -8,7 +8,7 @@ import {
 } from '@/services/pluviagro';
 import { type Municipio, type Nivel } from '@/services/risco';
 
-/** Sul do Brasil — mesma cobertura do risco.json. */
+/** Estados do Sul (usado só pelo heatmap legado). */
 export const UFS_SUL = ['PR', 'SC', 'RS'] as const;
 
 /** Atualização automática no app (hook) — padrão 20 min. */
@@ -138,9 +138,8 @@ export function municipiosDoSul(municipios: Municipio[]): Municipio[] {
  * - Sem chamar app.pluvi.online no browser (CORS). Sem lote Open-Meteo no mapa.
  */
 export function limitarViewportClima(municipios: Municipio[]): Municipio[] {
-  const sul = municipiosDoSul(municipios);
-  if (sul.length <= MAX_PONTOS_CLIMA_VIEWPORT) return sul;
-  return amostrarGrade(sul, MAX_PONTOS_CLIMA_VIEWPORT);
+  if (municipios.length <= MAX_PONTOS_CLIMA_VIEWPORT) return municipios;
+  return amostrarGrade(municipios, MAX_PONTOS_CLIMA_VIEWPORT);
 }
 
 /** Espalha os pontos na área visível. Os primeiros códigos IBGE são todos do Paraná. */

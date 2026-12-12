@@ -1,5 +1,5 @@
 """
-Resumo do histórico de desastres por chuva de cada município do Sul, a partir do Atlas Digital
+Resumo do histórico de desastres por chuva de cada município do Brasil, a partir do Atlas Digital
 de Desastres no Brasil (Sedec/MIDR), para o app e para o boletim.
 
     python scripts/gerar_historico_atlas.py CAMINHO/BD_Atlas_1991_2025_..._Consolidado.csv
@@ -17,7 +17,8 @@ from pathlib import Path
 import pandas as pd
 
 TIPOS_CHUVA = ["Chuvas Intensas", "Enxurradas", "Inundações", "Alagamentos", "Movimento de Massa"]
-UFS = ["PR", "SC", "RS"]
+UFS = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB",
+       "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"]
 RAIZ = Path(__file__).resolve().parents[2]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
@@ -77,13 +78,21 @@ def main(caminho):
             "percentis": lim["percentis"],
             **lim["backtest"],
         },
+        # Validação por região (S = a do Sul acima; demais regiões em calibrar_brasil.py).
+        "validacao_por_regiao": lim.get("backtest_por_regiao", {"S": lim["backtest"]}),
+        # Chance histórica de desastre em até 2 dias, por nível e região (scripts/chance_historica.py).
+        # Alerta usa a mesma taxa da validação (backtest_por_regiao) para não divergir do que o app mostra.
+        "chance_historica": {
+            reg: {**v, "alerta": lim.get("backtest_por_regiao", {}).get(reg, {}).get("dias_de_alerta_com_desastre_pct", v["alerta"])}
+            for reg, v in lim.get("chance_historica", {}).items()
+        },
         "periodo": f"{inicio}-{fim}",
         "tipos": TIPOS_CHUVA,
         "por_uf": por_uf,
         "municipios": municipios,
     }
     texto = json.dumps(saida, ensure_ascii=False, separators=(",", ":"))
-    for destino in [RAIZ / "app/assets/data/historico-atlas.json", RAIZ / "supabase/functions/boletim/historico.json"]:
+    for destino in [RAIZ / "app/assets/data/historico-atlas.json", RAIZ / "supabase/functions/boletim/historico.json", RAIZ / "supabase/functions/aviso/historico.json"]:
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(texto, encoding="utf-8")
         print(f"gravado {destino.relative_to(RAIZ)} ({len(texto) / 1024:.0f} KB)")

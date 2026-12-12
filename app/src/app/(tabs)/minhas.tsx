@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
+import { AtivarAvisos } from '@/components/ativar-avisos';
 import { AvisoOrigem } from '@/components/aviso-origem';
 import { CidadeItem } from '@/components/cidade-item';
 import { Botao, Cabecalho, larguraConteudo, useMargensTela, Vazio } from '@/components/ui';
@@ -21,7 +22,7 @@ export default function MinhasCidadesScreen() {
   const emRisco = lista.filter((m) => m.nivel === 'alerta' || m.nivel === 'atencao').length;
 
   const subtitulo = !lista.length
-    ? 'Receba um aviso quando uma cidade entrar em alerta'
+    ? 'Receba um aviso quando uma cidade entrar em atenção ou alerta'
     : emRisco
       ? `${emRisco} de ${lista.length} em atenção ou alerta`
       : `${lista.length} ${lista.length === 1 ? 'cidade' : 'cidades'} · nenhuma em risco agora`;
@@ -36,11 +37,12 @@ export default function MinhasCidadesScreen() {
         ListHeaderComponent={
           <View style={styles.topo}>
             <Cabecalho titulo="Seguidas" subtitulo={subtitulo} />
+            <AtivarAvisos />
             {lista.length ? (
               <View style={styles.linhaSecao}>
                 <View style={styles.aviso}>
                   <View style={[styles.ponto, { backgroundColor: emRisco ? NivelCores.alerta : NivelCores.baixo }]} />
-                  <Text style={styles.avisoTexto}>Você recebe uma notificação quando uma delas entrar em alerta.</Text>
+                  <Text style={styles.avisoTexto}>Você recebe um aviso quando uma delas entrar em atenção ou alerta.</Text>
                 </View>
                 <AvisoOrigem />
               </View>
@@ -51,7 +53,7 @@ export default function MinhasCidadesScreen() {
           <Vazio
             icone="★"
             titulo="Nenhuma cidade seguida"
-            texto="Abra uma cidade e toque em “Seguir” para receber uma notificação quando ela entrar em alerta."
+            texto="Abra uma cidade e toque em “Seguir” para receber um aviso quando ela entrar em atenção ou alerta."
             acao={<Botao titulo="Buscar cidades" icone="›" onPress={() => router.navigate('/buscar')} style={styles.acao} />}
           />
         }
